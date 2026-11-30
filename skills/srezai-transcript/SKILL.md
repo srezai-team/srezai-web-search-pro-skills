@@ -75,4 +75,4 @@ srezai transcript https://youtu.be/ID --languages ru --timestamps
 
 ## Версия
 
-Скиллы 0.7.0.
+Скиллы 0.7.1.

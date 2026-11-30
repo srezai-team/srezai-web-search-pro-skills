@@ -82,4 +82,4 @@ disable-model-invocation: true
 
 ## Версия
 
-Скиллы 0.7.0.
+Скиллы 0.7.1.
