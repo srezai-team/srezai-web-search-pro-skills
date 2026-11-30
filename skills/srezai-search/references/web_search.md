@@ -5,12 +5,12 @@
 ## CLI
 
 ```bash
-srezai search "запрос" --num 5 --depth auto
+srezai search "site:habr.com filetype:pdf Kubernetes"
 ```
 
 ## Параметры
 
-query, num, depth (flash|auto), language (auto|ru|en), includeDomains/excludeDomains (≤10), timeRange, publishedAfter/publishedBefore, excerpts, chunksPerSource, category
+query (операторы: site:, -site:, filetype (pdf|docx|xlsx|csv|pptx|txt|rtf|epub|odt|ods|odp), intitle:, inurl:, "фраза", OR), num, depth (flash|auto), language (auto|ru|en), includeDomains/excludeDomains (≤10), timeRange, publishedAfter/publishedBefore, excerpts, chunksPerSource, category
 
 ## Когда не он
 
@@ -20,10 +20,12 @@ query, num, depth (flash|auto), language (auto|ru|en), includeDomains/excludeDom
 
 - `--depth flash` — один факт, `auto` — обычный поиск
 - `--excerpts` тянет текст топ-страниц без отдельного read
+- `site:`/`-site:`/`filetype:`/`intitle:`/`inurl:`/`"фраза"` проверяются постфильтром: неподходящее выбрасывается
+- лимиты: ≤8 операторов и ≤300 символов; невалидное остаётся в тексте, причина — в `operators.problems`
 
 ## Вывод
 
-results[]: title, url, content, engine, source, score, publishedDate, relevance
+results[]: title, url, content, engine, source, score, publishedDate, relevance; operators: applied, problems[]
 
 ## Другие каналы
 
@@ -31,4 +33,4 @@ MCP: `web_search` · REST: `POST /api/v1/search` (база https://srezai.ru) с
 
 Скилл: [../SKILL.md](../SKILL.md) · оглавление: [../../../docs/tools.md](../../../docs/tools.md).
 
-<!-- сгенерировано из src/tools.json v0.6.4 (2026-11-26); руками не править -->
+<!-- сгенерировано из src/tools.json v0.7.0 (2026-11-30); руками не править -->

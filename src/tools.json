@@ -1,6 +1,6 @@
 {
-  "version": "0.6.4",
-  "updated": "2026-11-26",
+  "version": "0.7.0",
+  "updated": "2026-11-30",
   "credit_rub": 0.1,
   "call_examples": [
     "web_search",
@@ -21,15 +21,17 @@
       "price_en": "1 credit per call",
       "billable": true,
       "limit": "≤30 результатов",
-      "key_params": "query, num, depth (flash|auto), language (auto|ru|en), includeDomains/excludeDomains (≤10), timeRange, publishedAfter/publishedBefore, excerpts, chunksPerSource, category",
+      "key_params": "query (операторы: site:, -site:, filetype (pdf|docx|xlsx|csv|pptx|txt|rtf|epub|odt|ods|odp), intitle:, inurl:, \"фраза\", OR), num, depth (flash|auto), language (auto|ru|en), includeDomains/excludeDomains (≤10), timeRange, publishedAfter/publishedBefore, excerpts, chunksPerSource, category",
       "when_not": "нужен полный текст известной страницы — это read_url",
       "skill": "srezai-search",
-      "cli": "srezai search \"запрос\" --num 5 --depth auto",
+      "cli": "srezai search \"site:habr.com filetype:pdf Kubernetes\"",
       "rest": "POST /api/v1/search",
-      "output": "results[]: title, url, content, engine, source, score, publishedDate, relevance",
+      "output": "results[]: title, url, content, engine, source, score, publishedDate, relevance; operators: applied, problems[]",
       "notes": [
         "`--depth flash` — один факт, `auto` — обычный поиск",
-        "`--excerpts` тянет текст топ-страниц без отдельного read"
+        "`--excerpts` тянет текст топ-страниц без отдельного read",
+        "`site:`/`-site:`/`filetype:`/`intitle:`/`inurl:`/`\"фраза\"` проверяются постфильтром: неподходящее выбрасывается",
+        "лимиты: ≤8 операторов и ≤300 символов; невалидное остаётся в тексте, причина — в `operators.problems`"
       ]
     },
     {
@@ -127,21 +129,22 @@
     },
     {
       "name": "map",
-      "purpose": "Карта сайта: разделы, адреса, объём",
-      "purpose_en": "Map a site: sections, URLs, how large it is",
+      "purpose": "Карта сайта: разделы, адреса, объём, документы",
+      "purpose_en": "Map a site: sections, URLs, how large it is, documents",
       "price": "1 кредит за каждые 10 адресов, минимум 1",
       "price_en": "1 credit per 10 URLs returned, minimum 1",
       "billable": true,
       "limit": "1–200 адресов",
-      "key_params": "url, limit, search, selectPaths, excludePaths, includeSubdomains, intent",
+      "key_params": "url, limit, search, selectPaths, excludePaths, types (pdf|docx|xlsx|csv|pptx|txt|rtf|epub|odt|ods|odp|zip), includeSubdomains, intent",
       "when_not": "нужен текст страниц — это crawl; одна страница — read_url",
       "skill": "srezai-site",
       "cli": "srezai map https://docs.example.com --limit 50 --search api",
       "rest": "POST /api/v1/map",
-      "output": "url, total, returned, pages[], sections, source, sitemaps",
+      "output": "url, total, returned, pages[], documents {total, byExt, kinds} (в режиме types), sections, source, sitemaps",
       "notes": [
         "`--select-paths` — по адресу, `--intent` — по смыслу раздела",
-        "`--limit` до 200; платишь за каждые 10 возвращённых адресов"
+        "`--limit` до 200; платишь за каждые 10 возвращённых адресов",
+        "`types` — карта документов, а не страниц: в ответе сводка `documents`; найденное читают `read_url`, а не `crawl` — crawl по документам не работает"
       ]
     },
     {

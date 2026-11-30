@@ -1,6 +1,6 @@
 # Инструменты srezai — справочник
 
-> Сгенерировано из `src/tools.json` (версия 0.6.4, 2026-11-26). Руками не править:
+> Сгенерировано из `src/tools.json` (версия 0.7.0, 2026-11-30). Руками не править:
 > правка источника + `node scripts/generate.mjs`.
 
 MCP: `https://srezai.ru/api/mcp` · REST: `https://srezai.ru` · доки: https://srezai.ru/docs/mcp
@@ -13,7 +13,7 @@ MCP: `https://srezai.ru/api/mcp` · REST: `https://srezai.ru` · доки: https
 | `read_urls` | Текст нескольких известных страниц сразу | 1 кредит за каждую ссылку | 1–10 ссылок | нужны отдельные поля, а не текст — это extract; страница одна — read_url |
 | `extract` | 2–5 конкретных значений со страницы по JSON-схеме | 2 кредита за ссылку | 1–10 ссылок | заранее неизвестно, что искать — read_url дешевле вдвое |
 | `fetch_page` | Увидеть вёрстку, типографику, сломанную страницу (скриншот) | 3 кредита; 1, если браузер не отрендерил страницу | 200–50 000 символов текста | нужен только текст — fetch_page избыточен |
-| `map` | Карта сайта: разделы, адреса, объём | 1 кредит за каждые 10 адресов, минимум 1 | 1–200 адресов | нужен текст страниц — это crawl; одна страница — read_url |
+| `map` | Карта сайта: разделы, адреса, объём, документы | 1 кредит за каждые 10 адресов, минимум 1 | 1–200 адресов | нужен текст страниц — это crawl; одна страница — read_url |
 | `crawl` | Обойти раздел сайта и прочитать его страницы | карта + 1 кредит за каждую прочитанную страницу | 1–20 страниц | нужен только список адресов — map дешевле |
 | `verify_claim` | Проверить одно утверждение с дословными цитатами | 8 кредитов за вызов | 2–5 источников | нужен обзор темы — это deep_research; нужен текст страницы — read_url |
 | `answer_search` | Готовый связный ответ по нескольким источникам | 3 (fast) / 5 (balanced) / 10 (deep) кредитов | 2 (fast) – 10 (deep) страниц | нужен список ссылок — web_search в 20 раз дешевле; нужен один факт — тоже мимо |
@@ -46,13 +46,13 @@ shell), REST (только HTTP + Bearer). Навыки пакета работ�
 
 ## Параметры
 
-- **`web_search`** — query, num, depth (flash|auto), language (auto|ru|en), includeDomains/excludeDomains (≤10), timeRange, publishedAfter/publishedBefore, excerpts, chunksPerSource, category
+- **`web_search`** — query (операторы: site:, -site:, filetype (pdf|docx|xlsx|csv|pptx|txt|rtf|epub|odt|ods|odp), intitle:, inurl:, "фраза", OR), num, depth (flash|auto), language (auto|ru|en), includeDomains/excludeDomains (≤10), timeRange, publishedAfter/publishedBefore, excerpts, chunksPerSource, category
 - **`image_search`** — query, num, timeRange, safe
 - **`read_url`** — url, maxChars, offset, engine (auto|fast|dynamic|stealth), fresh
 - **`read_urls`** — urls, maxChars (общий для всех), engine, fresh
 - **`extract`** — url|urls, schema, instruction, engine
 - **`fetch_page`** — url, maxChars
-- **`map`** — url, limit, search, selectPaths, excludePaths, includeSubdomains, intent
+- **`map`** — url, limit, search, selectPaths, excludePaths, types (pdf|docx|xlsx|csv|pptx|txt|rtf|epub|odt|ods|odp|zip), includeSubdomains, intent
 - **`crawl`** — url, limit, search (по тексту), selectPaths (по адресу), excludePaths, intent
 - **`verify_claim`** — claim, query, language, timeRange, maxSources
 - **`answer_search`** — query, depth (fast|balanced|deep), language

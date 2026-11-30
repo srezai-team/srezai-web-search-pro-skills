@@ -23,9 +23,9 @@ npx skills add srezai-team/srezai-web-search-pro-skills
 ```
 
 - srezai-web: веб-доступ для агентов: точка входа
-- srezai-search: найти ссылки, факты и картинки
+- srezai-search: найти ссылки, факты, документы и картинки
 - srezai-read: прочитать страницу, вытащить поля, увидеть вёрстку
-- srezai-site: карта сайта и обход раздела
+- srezai-site: карта сайта, документы и обход раздела
 - srezai-research: проверить факт, собрать ответ, исследовать тему
 - srezai-transcript: субтитры и текст видео YouTube
 - srezai-build: встроить srezai в код продукта
@@ -41,7 +41,7 @@ npx skills add srezai-team/srezai-web-search-pro-skills
 - read_urls: Read several known pages in one batch. Price: 1 credit per link.
 - extract: Pull a few specific values off a page with a JSON schema. Price: 2 credits per link.
 - fetch_page: See the layout, typography or a broken page as a screenshot. Price: 3 credits; 1 if the browser could not render the page.
-- map: Map a site: sections, URLs, how large it is. Price: 1 credit per 10 URLs returned, minimum 1.
+- map: Map a site: sections, URLs, how large it is, documents. Price: 1 credit per 10 URLs returned, minimum 1.
 - crawl: Walk a section of a site and read its pages. Price: map + 1 credit per page read.
 - verify_claim: Check one claim and get a verdict with verbatim quotes. Price: 8 credits per call.
 - answer_search: Get one synthesized answer across several sources. Price: 3 (fast) / 5 (balanced) / 10 (deep) credits.
@@ -49,4 +49,4 @@ npx skills add srezai-team/srezai-web-search-pro-skills
 - yt_srt: YouTube video text: transcripts, summaries, quotes. Price: 1 credit per video; 15 with speaker labeling.
 - get_usage: Check balance, remaining quota, spend and the price list. Price: free; does not use the quota.
 
-Generated from src/tools.json v0.6.4.
+Generated from src/tools.json v0.7.0.

@@ -1,4 +1,4 @@
-# map — Карта сайта: разделы, адреса, объём
+# map — Карта сайта: разделы, адреса, объём, документы
 
 Цена: 1 кредит за каждые 10 адресов, минимум 1 · 1–200 адресов. Платный.
 
@@ -10,7 +10,7 @@ srezai map https://docs.example.com --limit 50 --search api
 
 ## Параметры
 
-url, limit, search, selectPaths, excludePaths, includeSubdomains, intent
+url, limit, search, selectPaths, excludePaths, types (pdf|docx|xlsx|csv|pptx|txt|rtf|epub|odt|ods|odp|zip), includeSubdomains, intent
 
 ## Когда не он
 
@@ -20,10 +20,11 @@ url, limit, search, selectPaths, excludePaths, includeSubdomains, intent
 
 - `--select-paths` — по адресу, `--intent` — по смыслу раздела
 - `--limit` до 200; платишь за каждые 10 возвращённых адресов
+- `types` — карта документов, а не страниц: в ответе сводка `documents`; найденное читают `read_url`, а не `crawl` — crawl по документам не работает
 
 ## Вывод
 
-url, total, returned, pages[], sections, source, sitemaps
+url, total, returned, pages[], documents {total, byExt, kinds} (в режиме types), sections, source, sitemaps
 
 ## Другие каналы
 
@@ -31,4 +32,4 @@ MCP: `map` · REST: `POST /api/v1/map` (база https://srezai.ru) с Bearer-к
 
 Скилл: [../SKILL.md](../SKILL.md) · оглавление: [../../../docs/tools.md](../../../docs/tools.md).
 
-<!-- сгенерировано из src/tools.json v0.6.4 (2026-11-26); руками не править -->
+<!-- сгенерировано из src/tools.json v0.7.0 (2026-11-30); руками не править -->

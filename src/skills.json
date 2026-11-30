@@ -27,8 +27,8 @@
     {
       "name": "srezai-search",
       "kind": "toolset",
-      "title": "srezai-search — найти ссылки, факты и картинки",
-      "description": "Поиск в вебе через srezai: ссылки, факты, сниппеты, свежие новости, картинки. Триггеры: «найди», «поищи в интернете», «какие источники», «новости за неделю». Полный текст страницы — srezai-read. English: web search, news search, images, links, scrape SERP.",
+      "title": "srezai-search — найти ссылки, факты, документы и картинки",
+      "description": "Поиск в вебе через srezai: ссылки, факты, сниппеты, свежие новости, картинки, документы (PDF). Триггеры: «найди», «поищи в интернете», «какие источники», «новости за неделю», «найди PDF на сайте». Полный текст страницы — srezai-read. English: web search, document search, filetype search, news search, images, links, scrape SERP.",
       "tools": [
         "web_search",
         "image_search"
@@ -51,8 +51,8 @@
     {
       "name": "srezai-site",
       "kind": "toolset",
-      "title": "srezai-site — карта сайта и обход раздела",
-      "description": "Карта и обход сайта: разделы и адреса, объём, чтение раздела целиком, обход документации. Триггеры: «какие страницы на сайте», «обойди сайт», «собери раздел», «все события с агрегатора». English: site map, crawl website, sitemap, scrape section.",
+      "title": "srezai-site — карта сайта, документы и обход раздела",
+      "description": "Карта и обход сайта: разделы и адреса, объём, поиск файлов (PDF, прайсы, каталоги), чтение раздела целиком, обход документации. Триггеры: «какие страницы на сайте», «обойди сайт», «собери раздел», «все события с агрегатора», «найди прайсы на сайте». English: site map, find PDFs, site document search, crawl website, sitemap, scrape section.",
       "tools": [
         "map",
         "crawl"

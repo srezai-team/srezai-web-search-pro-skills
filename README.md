@@ -119,7 +119,7 @@ the actual calls.
 | Read several known pages in one batch | `read_urls` | 1 credit per link |
 | Pull a few specific values off a page with a JSON schema | `extract` | 2 credits per link |
 | See the layout, typography or a broken page as a screenshot | `fetch_page` | 3 credits; 1 if the browser could not render the page |
-| Map a site: sections, URLs, how large it is | `map` | 1 credit per 10 URLs returned, minimum 1 |
+| Map a site: sections, URLs, how large it is, documents | `map` | 1 credit per 10 URLs returned, minimum 1 |
 | Walk a section of a site and read its pages | `crawl` | map + 1 credit per page read |
 | Check one claim and get a verdict with verbatim quotes | `verify_claim` | 8 credits per call |
 | Get one synthesized answer across several sources | `answer_search` | 3 (fast) / 5 (balanced) / 10 (deep) credits |

@@ -31,4 +31,4 @@ MCP: `answer_search` · REST: `POST /api/v1/answer` (база https://srezai.ru)
 
 Скилл: [../SKILL.md](../SKILL.md) · оглавление: [../../../docs/tools.md](../../../docs/tools.md).
 
-<!-- сгенерировано из src/tools.json v0.6.4 (2026-11-26); руками не править -->
+<!-- сгенерировано из src/tools.json v0.7.0 (2026-11-30); руками не править -->

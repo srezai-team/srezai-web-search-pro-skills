@@ -51,9 +51,9 @@ license: Apache-2.0
 | Скилл | Когда брать |
 |---|---|
 | [`srezai-web`](../srezai-web/SKILL.md) | веб-доступ для агентов: точка входа |
-| [`srezai-search`](../srezai-search/SKILL.md) | найти ссылки, факты и картинки |
+| [`srezai-search`](../srezai-search/SKILL.md) | найти ссылки, факты, документы и картинки |
 | [`srezai-read`](../srezai-read/SKILL.md) | прочитать страницу, вытащить поля, увидеть вёрстку |
-| [`srezai-site`](../srezai-site/SKILL.md) | карта сайта и обход раздела |
+| [`srezai-site`](../srezai-site/SKILL.md) | карта сайта, документы и обход раздела |
 | [`srezai-research`](../srezai-research/SKILL.md) | проверить факт, собрать ответ, исследовать тему |
 | [`srezai-transcript`](../srezai-transcript/SKILL.md) | субтитры и текст видео YouTube |
 | [`srezai-build`](../srezai-build/SKILL.md) | встроить srezai в код продукта |
@@ -63,4 +63,4 @@ license: Apache-2.0
 
 ## Версия
 
-Скиллы 0.6.4.
+Скиллы 0.7.0.

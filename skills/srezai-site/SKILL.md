@@ -1,6 +1,6 @@
 ---
 name: srezai-site
-description: "Карта и обход сайта: разделы и адреса, объём, чтение раздела целиком, обход документации. Триггеры: «какие страницы на сайте», «обойди сайт», «собери раздел», «все события с агрегатора». English: site map, crawl website, sitemap, scrape section."
+description: "Карта и обход сайта: разделы и адреса, объём, поиск файлов (PDF, прайсы, каталоги), чтение раздела целиком, обход документации. Триггеры: «какие страницы на сайте», «обойди сайт», «собери раздел», «все события с агрегатора», «найди прайсы на сайте». English: site map, find PDFs, site document search, crawl website, sitemap, scrape section."
 license: Apache-2.0
 ---
 
@@ -27,23 +27,24 @@ srezai map https://docs.example.com --limit 50 --search api
 
 | Инструмент | Зачем | Цена |
 |---|---|---|
-| `map` | Карта сайта: разделы, адреса, объём | 1 кредит за каждые 10 адресов, минимум 1 |
+| `map` | Карта сайта: разделы, адреса, объём, документы | 1 кредит за каждые 10 адресов, минимум 1 |
 | `crawl` | Обойти раздел сайта и прочитать его страницы | карта + 1 кредит за каждую прочитанную страницу |
 
-### `map` — Карта сайта: разделы, адреса, объём
+### `map` — Карта сайта: разделы, адреса, объём, документы
 
 ```bash
 srezai map https://docs.example.com --limit 50 --search api
 ```
 
-1 кредит за каждые 10 адресов, минимум 1 · 1–200 адресов. Параметры: url, limit, search, selectPaths, excludePaths, includeSubdomains, intent.
+1 кредит за каждые 10 адресов, минимум 1 · 1–200 адресов. Параметры: url, limit, search, selectPaths, excludePaths, types (pdf|docx|xlsx|csv|pptx|txt|rtf|epub|odt|ods|odp|zip), includeSubdomains, intent.
 
 Когда НЕ он: нужен текст страниц — это crawl; одна страница — read_url.
 
 - `--select-paths` — по адресу, `--intent` — по смыслу раздела
 - `--limit` до 200; платишь за каждые 10 возвращённых адресов
+- `types` — карта документов, а не страниц: в ответе сводка `documents`; найденное читают `read_url`, а не `crawl` — crawl по документам не работает
 
-Вывод: url, total, returned, pages[], sections, source, sitemaps. Подробнее — [references/map.md](references/map.md).
+Вывод: url, total, returned, pages[], documents {total, byExt, kinds} (в режиме types), sections, source, sitemaps. Подробнее — [references/map.md](references/map.md).
 
 ### `crawl` — Обойти раздел сайта и прочитать его страницы
 
@@ -66,31 +67,35 @@ srezai crawl https://docs.example.com --select-paths /api/ --limit 10
    `--select-paths` по адресу, `--intent` по смыслу («страницы организаторов»).
 2. `crawl` — прочитать только нужный раздел (`--select-paths`/`--search`), с
    `--limit` по числу страниц.
-3. Если нужен лишь список адресов — `map` дешевле: `crawl` платит за каждую
-   прочитанную страницу.
+
+## Документы на сайте
+
+`map` с `types` ищет не страницы, а файлы: `types: ["pdf", "xlsx"]` — прайсы,
+каталоги, гос-PDF на сайте. В ответе `pages[]` — адреса документов и сводка
+`documents` (`total`, `byExt`, `kinds`). Читать найденное — `read_url` (PDF,
+Word, Excel, сканы); `crawl` по документам не работает. `types` — параметр
+MCP/REST: в `srezai-cli` 0.1.1 флага нет.
 
 ## Done when
 
 - **`map` готов**, когда названы `total` (сколько адресов всего) и разделы. Если
   `pages` пуст при `total > 0` — сузь фильтры (`--select-paths`, `--intent`,
   `--search`), а не поднимай `--limit`.
-- **`crawl` готов**, когда: прочитаны страницы по вопросу, `skipped[]` просмотрен,
-  `meta` и `credits` сверены, и ты можешь сказать, сколько страниц раздела
-  осталось за `--limit`.
+- **`crawl` готов**, когда страницы по вопросу прочитаны, `skipped[]` просмотрен,
+  `meta` и `credits` сверены.
 
 ## Обход не гарантирован
 
 `crawl` читает не «весь сайт», а до `--limit` страниц (максимум 20) и складывает
 неудачные адреса в `skipped[]` с причиной. `pages.length` меньше `total` у `map` —
 это норма, а не сбой. Не обещай «все страницы сайта», если видел 20: проверяй
-`skipped[]` и `meta` перед выводом о полноте. При `blocked` или пустом ответе бери
-другой адрес, а не повторяй тот же.
+`skipped[]` и `meta`. При `blocked` — другой адрес.
 
 ## Русские сайты: что реально читается
 
 Проверенные 15.11.2026 рецепты по Avito, Ozon, Wildberries, hh, Habr, Kwork,
-Госуслугам — в [references/sites.md](references/sites.md). Там же — какие сайты
-не отдаются и что делать вместо повтора той же ссылки.
+Госуслугам — в [references/sites.md](references/sites.md). Там же — что не
+отдаётся и чем заменить повтор.
 
 ## Правила
 
@@ -102,4 +107,4 @@ srezai crawl https://docs.example.com --select-paths /api/ --limit 10
 
 ## Версия
 
-Скиллы 0.6.4.
+Скиллы 0.7.0.
