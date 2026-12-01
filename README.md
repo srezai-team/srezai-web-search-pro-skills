@@ -143,12 +143,14 @@ every request. Measured 2026-12-01 against the srezai server (13 tools):
 
 | Channel | Constant context | ≈tokens |
 |---|---|---|
-| MCP as-is | 13 tool schemas + server instructions | **≈17 300** |
-| MCP + one loaded skill | skill catalog + one `SKILL.md` | ≈4 600 |
+| MCP as-is | 13 tool schemas + server instructions | **≈8 000** |
+| MCP + one loaded skill | skill catalog + one `SKILL.md` | ≈11 400 |
 | CLI + one skill | one `SKILL.md` | **≈1 310** |
 | REST | endpoint cheat-sheet | **≈41** |
 
-Skills do not shrink MCP by themselves: they move "how to do it" into load-on-demand
+MCP tool schemas were compressed on 01.12.2026 (54 167 → 21 601 chars, −60%); the `inputSchema` structure is unchanged.
+The MCP server serves the **six toolset skills** — the four guide skills stay in the package and on GitHub,
+because each catalog entry costs tokens (URI + digest + size). Skills do not shrink MCP by themselves: they move "how to do it" into load-on-demand
 instructions. The real savings come from tool search on the client (Claude Code 2.1.7+
 defers tool schemas by default) or from using the CLI/REST at all. Prices are identical
 across channels — the choice is about context, not money.
