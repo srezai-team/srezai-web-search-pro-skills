@@ -113,4 +113,4 @@ srezai fetch https://example.com --max-chars 2000
 
 ## Версия
 
-Скиллы 0.7.1.
+Скиллы 0.7.2.

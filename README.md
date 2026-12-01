@@ -136,6 +136,31 @@ the actual calls.
 step that answers the question"; `get_usage` is free and the skills check it before
 expensive steps instead of discovering a 402 mid-pipeline.
 
+## Context cost by channel
+
+MCP is convenient but not free: a server's tool schemas and instructions sit in context on
+every request. Measured 2026-12-01 against the srezai server (13 tools):
+
+| Channel | Constant context | ≈tokens |
+|---|---|---|
+| MCP as-is | 13 tool schemas + server instructions | **≈17 300** |
+| MCP + one loaded skill | skill catalog + one `SKILL.md` | ≈4 600 |
+| CLI + one skill | one `SKILL.md` | **≈1 310** |
+| REST | endpoint cheat-sheet | **≈41** |
+
+Skills do not shrink MCP by themselves: they move "how to do it" into load-on-demand
+instructions. The real savings come from tool search on the client (Claude Code 2.1.7+
+defers tool schemas by default) or from using the CLI/REST at all. Prices are identical
+across channels — the choice is about context, not money.
+
+Full measurement, the before/after and the limits of the method: [`BENCHMARK.md`](BENCHMARK.md).
+Reproduce it with your own key:
+
+```bash
+SREZAI_API_KEY=srz_live_… node scripts/bench-channels.mjs          # ≈2 credits
+SREZAI_API_KEY=srz_live_… node scripts/bench-channels.mjs --full   # ≈12 credits
+```
+
 ## Benchmark your setup
 
 [`scripts/eval/`](scripts/eval/README.md) is a reproducible harness: a fixed dataset of
