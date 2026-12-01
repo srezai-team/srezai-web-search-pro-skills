@@ -1,6 +1,6 @@
 # Инструменты srezai — справочник
 
-> Сгенерировано из `src/tools.json` (версия 0.7.5, 2026-11-30). Руками не править:
+> Сгенерировано из `src/tools.json` (версия 0.7.6, 2026-11-30). Руками не править:
 > правка источника + `node scripts/generate.mjs`.
 
 MCP: `https://srezai.ru/api/mcp` · REST: `https://srezai.ru` · доки: https://srezai.ru/docs/mcp
@@ -46,7 +46,7 @@ shell), REST (только HTTP + Bearer). Навыки пакета работ�
 
 ## Параметры
 
-- **`web_search`** — query (операторы: site:, -site:, filetype (pdf|docx|xlsx|csv|pptx|txt|rtf|epub|odt|ods|odp), intitle:, inurl:, "фраза", OR), num, depth (flash|auto), language (auto|ru|en), includeDomains/excludeDomains (≤10), timeRange, publishedAfter/publishedBefore, excerpts, chunksPerSource, category
+- **`web_search`** — query (операторы: site:, -site:, filetype (pdf|docx|xlsx|csv|pptx|txt|rtf|epub|odt|ods|odp), intitle:, inurl:, "фраза", OR), num, depth (flash|auto), language (auto|ru|en), country (auto|ru|by|kz|us|gb|de), includeDomains/excludeDomains (≤10), timeRange, publishedAfter/publishedBefore, excerpts, chunksPerSource, category
 - **`image_search`** — query, num, timeRange, safe
 - **`read_url`** — url, maxChars, offset, engine (auto|fast|dynamic|stealth), fresh
 - **`read_urls`** — urls, maxChars (общий для всех), engine, fresh

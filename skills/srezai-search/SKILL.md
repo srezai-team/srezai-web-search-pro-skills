@@ -6,8 +6,7 @@ license: Apache-2.0
 
 # srezai-search — ссылки, факты, картинки
 
-Задача — быстро найти источники; полный текст — `srezai-read`, проверка факта —
-`srezai-research`.
+Задача — быстро найти источники; текст — `srezai-read`, проверка — `srezai-research`.
 
 ## Как позвать: MCP → CLI → REST
 
@@ -23,8 +22,7 @@ license: Apache-2.0
 srezai search "site:habr.com filetype:pdf Kubernetes"
 ```
 
-Без ключа `search` — пробный режим (25 запросов/сутки на IP); ключ, оплата и
-каналы — в скилле `srezai-web`.
+Без ключа — пробный режим (25 запросов/сутки на IP); ключ и оплата — `srezai-web`.
 
 ## Операторы
 
@@ -53,7 +51,7 @@ srezai search "site:habr.com filetype:pdf Kubernetes"
 srezai search "site:habr.com filetype:pdf Kubernetes"
 ```
 
-1 кредит за вызов · ≤30 результатов. Параметры: query (операторы: site:, -site:, filetype (pdf|docx|xlsx|csv|pptx|txt|rtf|epub|odt|ods|odp), intitle:, inurl:, "фраза", OR), num, depth (flash|auto), language (auto|ru|en), includeDomains/excludeDomains (≤10), timeRange, publishedAfter/publishedBefore, excerpts, chunksPerSource, category.
+1 кредит за вызов · ≤30 результатов. Параметры: query (операторы: site:, -site:, filetype (pdf|docx|xlsx|csv|pptx|txt|rtf|epub|odt|ods|odp), intitle:, inurl:, "фраза", OR), num, depth (flash|auto), language (auto|ru|en), country (auto|ru|by|kz|us|gb|de), includeDomains/excludeDomains (≤10), timeRange, publishedAfter/publishedBefore, excerpts, chunksPerSource, category.
 
 Когда НЕ он: нужен полный текст известной страницы — это read_url.
 
@@ -105,4 +103,4 @@ srezai media "запрос" --num 3
 
 ## Версия
 
-Скиллы 0.7.5.
+Скиллы 0.7.6.
