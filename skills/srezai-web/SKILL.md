@@ -16,6 +16,7 @@ license: Apache-2.0
 | [`srezai-read`](../srezai-read/SKILL.md) | прочитать страницу, вытащить поля, увидеть вёрстку |
 | [`srezai-site`](../srezai-site/SKILL.md) | карта сайта, документы и обход раздела |
 | [`srezai-research`](../srezai-research/SKILL.md) | проверить факт, собрать ответ, исследовать тему |
+| [`srezai-report`](../srezai-report/SKILL.md) | прикладные отчёты: матрица, компания, рынок, поставщики |
 | [`srezai-transcript`](../srezai-transcript/SKILL.md) | субтитры и текст видео YouTube |
 | [`srezai-build`](../srezai-build/SKILL.md) | встроить srezai в код продукта |
 | [`srezai-migrate`](../srezai-migrate/SKILL.md) | переезд с другого провайдера на srezai |
@@ -79,4 +80,4 @@ license: Apache-2.0
 
 ## Версия
 
-Скиллы 0.7.6. CLI `srezai` 0.1.1+; если старее — `npx srezai-cli@latest` (0.1.1 представляет серверу X-Client: по нему видно, каким скиллом сделан вызов).
+Скиллы 0.7.7. CLI `srezai` 0.1.1+; если старее — `npx srezai-cli@latest` (0.1.1 представляет серверу X-Client: по нему видно, каким скиллом сделан вызов).

@@ -72,6 +72,14 @@
       "order": 4
     },
     {
+      "name": "srezai-report",
+      "kind": "guide",
+      "title": "srezai-report — прикладные отчёты: матрица, компания, рынок, поставщики",
+      "description": "Прикладные отчёты «под задачу» на данных srezai: конкурентная матрица, карточка компании, обзор рынка, сравнение поставщиков (Китай и не только) — с таблицей, inline-источниками и разделом «не проверено». Триггеры: «сравни конкурентов», «изучи компанию», «оцени рынок», «сравни поставщиков», «найди фабрику». English: competitor matrix, company research, market scan, supplier comparison, sourcing.",
+      "tools": [],
+      "order": 5
+    },
+    {
       "name": "srezai-transcript",
       "kind": "toolset",
       "title": "srezai-transcript — субтитры и текст видео YouTube",
@@ -79,7 +87,7 @@
       "tools": [
         "yt_srt"
       ],
-      "order": 5
+      "order": 6
     },
     {
       "name": "srezai-build",
@@ -87,7 +95,7 @@
       "title": "srezai-build — встроить srezai в код продукта",
       "description": "Интеграция srezai в код: каналы CLI/MCP/REST, ключ и Bearer, ошибки 401/402/429, таймауты, идемпотентность, примеры Node/Python/curl, чек-лист релиза. Триггеры: «встроить srezai», «SDK», «своя интеграция». English: srezai API integration, SDK, REST, MCP server, Claude Code, Codex.",
       "tools": [],
-      "order": 6
+      "order": 7
     },
     {
       "name": "srezai-migrate",
@@ -95,7 +103,7 @@
       "title": "srezai-migrate — переезд с другого провайдера на srezai",
       "description": "Переезд на srezai с Tavily, Firecrawl, Exa или SerpAPI: таблица соответствия инструментов, чего у нас нет, grep остатков, чек-лист миграции. Триггеры: «переезд с Tavily», «заменить Firecrawl», «switch provider». English: migrate from Tavily, Firecrawl, Exa, SerpAPI, switch provider.",
       "tools": [],
-      "order": 7
+      "order": 8
     },
     {
       "name": "srezai-eval",
@@ -104,7 +112,7 @@
       "title": "srezai-eval — воспроизводимая оценка качества поиска",
       "description": "Воспроизводимая оценка качества поиска: датасет, манифест, ≥3 прогона, судья, p50/p95, учёт фейлов, отчёт «качество × цена × латентность». Вызывается человеком. Триггеры: «бенчмарк», «bake-off», «сравни провайдеров». English: search evaluation, benchmark, bake-off.",
       "tools": [],
-      "order": 8
+      "order": 9
     },
     {
       "name": "srezai-china-sourcing",
@@ -112,7 +120,7 @@
       "title": "srezai-china-sourcing — поставщики и закупки в Китае",
       "description": "Поставщики и закупки в Китае: поиск фабрик и рынков (1688, Alibaba, Yiwu, Гуанчжоу), карточка поставщика по схеме (MOQ, FOB, адрес, контакты), проверка юрлица и адреса, чек-лист отбора. English: China supplier search, sourcing, factory finder, 1688, Alibaba.",
       "tools": [],
-      "order": 9
+      "order": 10
     }
   ]
 }
