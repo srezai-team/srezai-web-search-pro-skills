@@ -2,7 +2,7 @@
   "schema": 1,
   "budget": {
     "descriptions_chars": 3700,
-    "skill_md_chars": 5300,
+    "skill_md_chars": 5800,
     "reference_chars": 4800,
     "extra_reference_chars": 8200
   },
@@ -382,6 +382,118 @@
         "аналитики и рекламы"
       ],
       "emoji": "📈"
+    },
+    {
+      "name": "srezai-workflow",
+      "kind": "guide",
+      "title": "srezai-workflow — навигатор: какой сценарий под какую задачу",
+      "description": "Навигатор по сценариям srezai: какой рецепт под задачу — SEO-аудит, конкуренты, лиды, мониторинг. Триггеры: «с чего начать», «какой навык», «сделай аудит». English: workflow navigator, recipes.",
+      "tools": [],
+      "order": 12,
+      "handoff": {
+        "takes": "формулировку задачи",
+        "gives": "выбранный рецепт, порядок шагов, бюджет",
+        "not": "саму работу вместо рецепта",
+        "next": [
+          {
+            "skill": "srezai-workflow-seo-audit",
+            "when": "сайт: технический аудит"
+          },
+          {
+            "skill": "srezai-workflow-competitors",
+            "when": "сравнить игроков ниши"
+          },
+          {
+            "skill": "srezai-workflow-lead-gen",
+            "when": "нужны компании и контакты"
+          }
+        ]
+      },
+      "negative": [
+        "одного поискового запроса",
+        "готового ответа за один вызов"
+      ]
+    },
+    {
+      "name": "srezai-workflow-seo-audit",
+      "kind": "guide",
+      "title": "srezai-workflow-seo-audit — технический SEO-аудит с доказательствами",
+      "description": "SEO-аудит сайта: карта, мета-теги, дубли, robots, sitemap — отчёт с URL-доказательствами. Триггеры: «проверь SEO», «аудит сайта», «не индексируется». English: technical SEO audit, site health check.",
+      "tools": [],
+      "order": 13,
+      "handoff": {
+        "takes": "домен и цель проверки",
+        "gives": "таблицу проблем с приоритетами и URL-доказательствами",
+        "not": "советы из чек-листа без фактов",
+        "next": [
+          {
+            "skill": "srezai-visibility",
+            "when": "проверить видимость в ответах ИИ"
+          },
+          {
+            "skill": "srezai-report",
+            "when": "оформить как отчёт-артефакт"
+          }
+        ]
+      },
+      "negative": [
+        "гарантий позиций в выдаче",
+        "проверки доступности от имени Googlebot"
+      ]
+    },
+    {
+      "name": "srezai-workflow-competitors",
+      "kind": "guide",
+      "title": "srezai-workflow-competitors — матрица конкурентов с источниками",
+      "description": "Матрица конкурентов: позиционирование, цены, проверка цифр, источники. Триггеры: «сравни конкурентов», «обзор рынка». English: competitor matrix, market scan.",
+      "tools": [],
+      "order": 14,
+      "handoff": {
+        "takes": "нишу, гео и оси сравнения",
+        "gives": "таблицу игроков с ценами и источниками",
+        "not": "дайджест вместо решения",
+        "next": [
+          {
+            "skill": "srezai-research",
+            "when": "проверить ключевую цифру"
+          },
+          {
+            "skill": "srezai-report",
+            "when": "собрать полный отчёт по рынку"
+          }
+        ]
+      },
+      "negative": [
+        "полного финансового анализа рынка",
+        "гарантии, что список игроков исчерпывающий"
+      ]
+    },
+    {
+      "name": "srezai-workflow-lead-gen",
+      "kind": "guide",
+      "title": "srezai-workflow-lead-gen — компании и публичные контакты",
+      "description": "B2B-лиды: компании и публичные деловые контакты по нише и гео, с источниками. Триггеры: «найди лиды», «поставщики в нише». English: B2B lead generation, prospect list.",
+      "tools": [],
+      "order": 15,
+      "handoff": {
+        "takes": "ICP: кто нужен, где, чем полезен",
+        "gives": "таблицу компаний с контактами и источниками",
+        "not": "личные данные и обход капч",
+        "next": [
+          {
+            "skill": "srezai-china-sourcing",
+            "when": "закупки и поставщики в Китае"
+          },
+          {
+            "skill": "srezai-report",
+            "when": "оформить как карточки компаний"
+          }
+        ]
+      },
+      "negative": [
+        "личных данных частных лиц",
+        "обхода капч и сбора закрытых баз"
+      ]
     }
   ],
   "package": {

@@ -1,7 +1,7 @@
 {
   "name": "srezai-skills",
   "displayName": "srezai",
-  "version": "0.8.2",
+  "version": "0.9.0",
   "description": "Веб-доступ для агентов через srezai: поиск, чтение страниц, карты и обход сайтов, извлечение по схеме, проверка фактов с цитатами, ответы, глубокие исследования, субтитры YouTube, интеграция в код, миграция и оценка качества.",
   "author": {
     "name": "srezai",
@@ -30,7 +30,11 @@
     "./skills/srezai-migrate",
     "./skills/srezai-eval",
     "./skills/srezai-china-sourcing",
-    "./skills/srezai-visibility"
+    "./skills/srezai-visibility",
+    "./skills/srezai-workflow",
+    "./skills/srezai-workflow-seo-audit",
+    "./skills/srezai-workflow-competitors",
+    "./skills/srezai-workflow-lead-gen"
   ],
   "rules": "./rules/",
   "mcpServers": {
