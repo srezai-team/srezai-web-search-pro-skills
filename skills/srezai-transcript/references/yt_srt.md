@@ -31,4 +31,4 @@ MCP: `yt_srt` · REST: `POST /api/v1/transcript` (база https://srezai.ru) с
 
 Скилл: [../SKILL.md](../SKILL.md) · оглавление: [../../../docs/tools.md](../../../docs/tools.md).
 
-<!-- сгенерировано из src/tools.json v0.7.7 (2026-11-30); руками не править -->
+<!-- сгенерировано из src/tools.json v0.8.2 (2026-12-08); руками не править -->

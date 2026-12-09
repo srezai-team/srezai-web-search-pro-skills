@@ -101,6 +101,53 @@ for (const tool of src.tools) {
     problems.push(`${tool.name}: skill="${tool.skill}", а в skills.json — "${toolSkill.get(tool.name) ?? "нет"}"`);
   }
 }
+
+// handoff — блок «Передача»: маршрут между навыками. Живёт в skills.json, а не в
+// 11 шаблонах, иначе маршруты расходятся. next — только существующие навыки и не
+// сам себя; negative — 2–3 коротких «не для …».
+const HANDOFF_FIELDS = ["takes", "gives", "not"];
+const HANDOFF_NEXT = { min: 2, max: 3 };
+const HANDOFF_NEGATIVE = { min: 2, max: 3 };
+for (const skill of cfg.skills) {
+  const handoff = skill.handoff;
+  if (!handoff || typeof handoff !== "object") {
+    problems.push(`${skill.name}: нужен handoff {takes, gives, not, next[]}`);
+    continue;
+  }
+  for (const field of HANDOFF_FIELDS) {
+    if (typeof handoff[field] !== "string" || handoff[field].trim() === "") {
+      problems.push(`${skill.name}: handoff.${field} — непустая строка`);
+    }
+  }
+  const negative = skill.negative;
+  if (!Array.isArray(negative) || negative.length < HANDOFF_NEGATIVE.min || negative.length > HANDOFF_NEGATIVE.max) {
+    problems.push(`${skill.name}: negative[] — ${HANDOFF_NEGATIVE.min}–${HANDOFF_NEGATIVE.max} строки «не для …»`);
+  } else if (negative.some((line) => typeof line !== "string" || line.trim() === "")) {
+    problems.push(`${skill.name}: negative[] содержит пустую строку`);
+  }
+  const next = handoff.next;
+  if (!Array.isArray(next) || next.length < HANDOFF_NEXT.min || next.length > HANDOFF_NEXT.max) {
+    problems.push(`${skill.name}: handoff.next — ${HANDOFF_NEXT.min}–${HANDOFF_NEXT.max} перехода`);
+    continue;
+  }
+  const targets = new Set();
+  for (const step of next) {
+    if (!step || typeof step !== "object") {
+      problems.push(`${skill.name}: handoff.next — элемент {skill, when}`);
+      continue;
+    }
+    if (!skillNames.has(step.skill)) {
+      problems.push(`${skill.name}: handoff.next — неизвестный скилл ${step.skill}`);
+    } else if (step.skill === skill.name) {
+      problems.push(`${skill.name}: handoff.next не может вести на себя`);
+    }
+    if (typeof step.when !== "string" || step.when.trim() === "") {
+      problems.push(`${skill.name}: handoff.next ${step.skill} — пустое when`);
+    }
+    if (targets.has(step.skill)) problems.push(`${skill.name}: handoff.next — дубль ${step.skill}`);
+    targets.add(step.skill);
+  }
+}
 if (problems.length > 0) die("источники невалидны:\n" + problems.map((p) => "  - " + p).join("\n"));
 
 const budget = cfg.budget;
@@ -145,6 +192,20 @@ const skillRouter = () =>
     "| Скилл | Когда брать |",
     "|---|---|",
     ...cfg.skills.map((s) => `| [\`${s.name}\`](../${s.name}/SKILL.md) | ${s.title.split("— ").slice(1).join("— ") || s.description.slice(0, 80)} |`),
+  ]);
+
+// «Передача»: что навык берёт/даёт/не даёт, чего не касается и куда идти дальше.
+// Один источник маршрутов на весь пакет — next и negative из src/skills.json.
+// Список, а не абзац: агент сканирует блок глазами, а не читает кирпич.
+const handoffBlock = (skill) =>
+  table([
+    "## Передача",
+    "",
+    `- **Берёт:** ${skill.handoff.takes}`,
+    `- **Даёт:** ${skill.handoff.gives}`,
+    `- **Не даёт:** ${skill.handoff.not}`,
+    `- **Не для:** ${skill.negative.join("; ")}`,
+    `- **Дальше:** ${skill.handoff.next.map((step) => `[${step.skill}](../${step.skill}/SKILL.md) — ${step.when}`).join("; ")}`,
   ]);
 
 const GUIDE_FORBIDDEN = ["TOOLS_SUMMARY", "TOOL_DETAILS", "CLI_EXAMPLE"];
@@ -203,6 +264,33 @@ const channelsReference = (skill) => {
   ]);
 };
 
+// metadata.openclaw: иконка (emoji), домашняя страница и ключ. Часть каталога
+// ClawHub, которая влияет на то, как навык выглядит и ищется в каталоге.
+const frontmatterMeta = (skill) => {
+  const pkg = cfg.package || {};
+  const lines = [];
+  if (skill.emoji) lines.push(`    emoji: ${JSON.stringify(skill.emoji)}`);
+  if (pkg.homepage) lines.push(`    homepage: ${JSON.stringify(pkg.homepage)}`);
+  if (pkg.primaryEnv) {
+    lines.push(`    primaryEnv: ${pkg.primaryEnv}`);
+    lines.push("    envVars:");
+    lines.push(`      - name: ${pkg.primaryEnv}`);
+    lines.push("        required: false");
+    lines.push('        description: "Ключ srezai. Без ключа работает пробный режим: search, read, transcript — 25 запросов в сутки на IP."');
+  }
+  if (!lines.length) return "";
+  return `metadata:\n  openclaw:\n${lines.join("\n")}\n`;
+};
+
+const applyMeta = (skillMd, skill) => {
+  const match = skillMd.match(/^---\n([\s\S]*?)\n---\n/);
+  if (!match) die(`${skill.name}: нет YAML-frontmatter для metadata.openclaw`);
+  if (/^metadata:/m.test(match[1])) return skillMd;
+  const meta = frontmatterMeta(skill);
+  if (!meta) return skillMd;
+  return skillMd.replace(match[0], `---\n${match[1]}\n${meta}---\n`);
+};
+
 // user-invocable: скилл без описания для модели, вызывается только человеком.
 // Флаг Claude-совместимый; остальные харнессы просто игнорируют ключ.
 const applyInvocation = (skillMd, skill) => {
@@ -215,7 +303,10 @@ const applyInvocation = (skillMd, skill) => {
 
 const expand = (template, skill) => {
   // Руководству не нужны per-tool блоки: инструментов у него нет. {{HOW_TO_CALL}}
-  // разрешён всем — это общий вход, а не привязка к собственным tools.
+  // и {{HANDOFF}} разрешены всем — это общий вход и маршрут, а не привязка к tools.
+  if (template.split("{{HANDOFF}}").length > 2) {
+    die(`${skill.name}: {{HANDOFF}} встречается больше одного раза — маршрут должен быть один`);
+  }
   if (skill.kind === "guide") {
     const forbidden = GUIDE_FORBIDDEN.filter((key) => template.includes(`{{${key}}}`));
     if (forbidden.length > 0) {
@@ -227,6 +318,7 @@ const expand = (template, skill) => {
     DESCRIPTION: JSON.stringify(skill.description),
     VERSION: src.version,
     SKILL_ROUTER: skillRouter(),
+    HANDOFF: handoffBlock(skill),
     HOW_TO_CALL: howToCall(skill),
     TOOLS_SUMMARY: skill.tools.length > 0 ? toolsSummary(skill) : "",
     TOOL_DETAILS: skill.tools.map((name) => toolDetails(toolByName.get(name))).join("\n\n"),
@@ -238,7 +330,7 @@ const expand = (template, skill) => {
   }
   const left = out.match(/\{\{[A-Z_]+\}\}/g);
   if (left) die(`${skill.name}: в шаблоне остались плейсхолдеры ${left.join(", ")}`);
-  return applyInvocation(out, skill);
+  return applyInvocation(applyMeta(out, skill), skill);
 };
 
 const referenceDoc = (tool) =>

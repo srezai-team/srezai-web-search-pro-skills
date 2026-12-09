@@ -73,6 +73,8 @@ license: Apache-2.0
 [../srezai-research/SKILL.md](../srezai-research/SKILL.md); цены и экономика —
 [../srezai-web/references/economy.md](../srezai-web/references/economy.md).
 
+{{HANDOFF}}
+
 ## Версия
 
 Скиллы {{VERSION}}.

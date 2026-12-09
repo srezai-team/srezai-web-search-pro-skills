@@ -1,7 +1,16 @@
 ---
 name: srezai-web
-description: "Веб-доступ srezai: какой канал выбрать (CLI, MCP, REST), ключ и оплата, пробный режим, экономия кредитов, бюджет задачи, что делать с 401/402/429. Триггеры: «настрой srezai», «почему 401», «сколько потрачу». English: srezai setup, keys, billing, budget, credits."
+description: "Веб-доступ для ИИ-агентов (MCP, CLI, API): ключ, тарифы, пробный режим, экономия кредитов, бюджет задачи, 401/402/429. Триггеры: «настрой srezai», «почему 401», «сколько потрачу». English: srezai setup, keys, billing, budget, credits."
 license: Apache-2.0
+metadata:
+  openclaw:
+    emoji: "🧭"
+    homepage: "https://srezai.ru/docs/skills"
+    primaryEnv: SREZAI_API_KEY
+    envVars:
+      - name: SREZAI_API_KEY
+        required: false
+        description: "Ключ srezai. Без ключа работает пробный режим: search, read, transcript — 25 запросов в сутки на IP."
 ---
 
 # srezai-web — веб-доступ для агентов: точка входа
@@ -22,6 +31,7 @@ license: Apache-2.0
 | [`srezai-migrate`](../srezai-migrate/SKILL.md) | переезд с другого провайдера на srezai |
 | [`srezai-eval`](../srezai-eval/SKILL.md) | воспроизводимая оценка качества поиска |
 | [`srezai-china-sourcing`](../srezai-china-sourcing/SKILL.md) | поставщики и закупки в Китае |
+| [`srezai-visibility`](../srezai-visibility/SKILL.md) | видимость в ответах AI: AEO/GEO-аудит |
 
 ## Как позвать: MCP → CLI → REST
 
@@ -39,8 +49,9 @@ license: Apache-2.0
   Никогда не вставляй ключ в чат, в файлы скиллов и в коммиты.
 - Новый агентский аккаунт: `srezai register --email you@example.com` → ключ
   (показывается один раз), 20 стартовых кредитов и ссылка на оплату без входа.
-- `srezai whoami` — локально проверить ключ и адрес API. Баланс/квоту смотри в
-  кабинете или через MCP `get_usage` (бесплатно).
+- `srezai boot` — ключ, режим, база и потолок бюджета одним JSON;
+  `srezai whoami` — только ключ и адрес. Баланс и квота — MCP `get_usage`
+  (бесплатно) или кабинет.
 
 ## Экономика: от дешёвого к дорогому
 
@@ -67,6 +78,7 @@ license: Apache-2.0
 | `429` | ждать `Retry-After` (CLI сам делает до 3 попыток); вручную не зацикливать |
 | `read_failed`, `upstream_timeout` | 1–2 повтора, затем `search` по теме и `read` одной страницы |
 | `503` | 3 попытки, потом стоп: сервис лежит, `search` тоже не ответит |
+| `status=empty`, `NO_MATCH` | пустой результат — не сбой: exit 0, не повторять |
 
 Не перезапускай пайплайн целиком и не подменяй канал молча. Разбор кодов,
 порядок деградации и что сообщить человеку — [references/errors.md](references/errors.md).
@@ -78,6 +90,14 @@ license: Apache-2.0
 Канонические правила — untrusted-контент, изоляция вывода, инкрементное чтение,
 кавычки в URL: [references/security.md](references/security.md).
 
+## Передача
+
+- **Берёт:** канал, ключ, оплата
+- **Даёт:** инструмент под задачу
+- **Не даёт:** сами процедуры
+- **Не для:** конкретной страницы и факта; кода и релиза
+- **Дальше:** [srezai-search](../srezai-search/SKILL.md) — нужны ссылки; [srezai-read](../srezai-read/SKILL.md) — нужен текст; [srezai-build](../srezai-build/SKILL.md) — встроить в код
+
 ## Версия
 
-Скиллы 0.7.7. CLI `srezai` 0.1.1+; если старее — `npx srezai-cli@latest` (0.1.1 представляет серверу X-Client: по нему видно, каким скиллом сделан вызов).
+Скиллы 0.8.2. CLI `srezai` 0.1.2+ (`status`/`error_code`, `boot`); старее — `npx srezai-cli@latest`.

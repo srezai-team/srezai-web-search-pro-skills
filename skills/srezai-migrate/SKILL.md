@@ -1,7 +1,16 @@
 ---
 name: srezai-migrate
-description: "Переезд на srezai с Tavily, Firecrawl, Exa или SerpAPI: таблица соответствия инструментов, чего у нас нет, grep остатков, чек-лист миграции. Триггеры: «переезд с Tavily», «заменить Firecrawl», «switch provider». English: migrate from Tavily, Firecrawl, Exa, SerpAPI, switch provider."
+description: "Переезд на srezai с Tavily, Firecrawl, Exa или SerpAPI (migration): таблица соответствия, чего нет, чек-лист. Триггеры: «переезд с Tavily», «заменить Firecrawl». English: migrate from Tavily, Firecrawl, Exa, SerpAPI."
 license: Apache-2.0
+metadata:
+  openclaw:
+    emoji: "🚚"
+    homepage: "https://srezai.ru/docs/skills"
+    primaryEnv: SREZAI_API_KEY
+    envVars:
+      - name: SREZAI_API_KEY
+        required: false
+        description: "Ключ srezai. Без ключа работает пробный режим: search, read, transcript — 25 запросов в сутки на IP."
 ---
 
 # srezai-migrate — переезд с другого провайдера на srezai
@@ -79,6 +88,14 @@ license: Apache-2.0
   [../srezai-web/references/security.md](../srezai-web/references/security.md).
 - Лестница цен и как не переплатить — [../srezai-web/references/economy.md](../srezai-web/references/economy.md).
 
+## Передача
+
+- **Берёт:** текущего провайдера и вызовы
+- **Даёт:** таблицу соответствия, план
+- **Не даёт:** мониторы и семантику
+- **Не для:** интеграции с нуля; оценки качества
+- **Дальше:** [srezai-build](../srezai-build/SKILL.md) — встроить srezai; [srezai-eval](../srezai-eval/SKILL.md) — сравнить провайдеров
+
 ## Версия
 
-Скиллы 0.7.7.
+Скиллы 0.8.2.

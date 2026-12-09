@@ -6,8 +6,7 @@ license: Apache-2.0
 
 # srezai-research — проверка, готовый ответ, глубокое исследование
 
-Ступени: `search` → `answer` → `verify` → `deep`; начинай с дешёвой, что
-закрывает задачу.
+Ступени `search` → `answer` → `verify` → `deep`.
 
 {{HOW_TO_CALL}}
 
@@ -25,38 +24,37 @@ license: Apache-2.0
 
 ## Процедуры
 
-### Проверка утверждения (verify-first)
-1. Утверждение — одной фразой.
-2. `srezai verify "…" --language ru --max-sources 3` — **до** текста.
-3. `supported` — ссылайся; `refuted` — неверно; `mixed`/`unverified` — не
-   считать проверенным, сказать человеку.
-4. Цитаты дословные, уже сверены — используй их.
+- **Проверка (verify-first).** Утверждение — одной фразой; `srezai verify "…"
+  --language ru --max-sources 3` — **до** текста. `supported` — ссылайся; `refuted` —
+  неверно; `mixed`/`unverified` — не факт.
+- **Готовый ответ.** `answer --depth …` — **черновик**: сверяй ссылки.
+- **Исследование (талон).** `deep "тема" --async` → талон; `status <ticket>` — опрос
+  с паузами (дозабор бесплатный); синхронный рвётся ~на 150-й с; пока висит — другие
+  треки.
+- **Широкая тема.** 3–5 непересекающихся треков `search`/`read`, ≤20 кредитов —
+  [оркестратор](references/orchestrator.md).
 
-### Готовый ответ
-`answer --depth fast|balanced|deep` — **черновик**: сверяй ссылки.
+## Пределы данных
 
-### Исследование (талон)
-`srezai deep "тема" --async` → талон; `status <ticket>` — опрос с паузами,
-дозабор бесплатный; синхронный `deep` рвётся ~на 150-й секунде.
-Пока висит талон — делай другие треки.
-
-### Широкая тема
-3–5 непересекающихся треков из `search`/`read`, ≤20 кредитов —
-[оркестратор](references/orchestrator.md).
-
-## Когда остановиться
-
-- Стоп, когда два независимых источника согласны; расхождения назови.
-- `answer`/`deep` — не источник: сверяй со страницами.
-- Цифры, даты, релизы, решения органа — только официальный домен.
-- Каждый тезис — с inline-ссылкой; в конце — секция «Источники».
-- Пять шагов и цитаты — [references/research-workflow.md](references/research-workflow.md).
+- **Сниппет ≠ источник:** факт — после `read`.
+- **Нет в выдаче ≠ нет в мире:** «не нашлось» — про запрос.
+- **`publishedDate` может не быть:** дата неизвестна, а не «свежо».
+- **`unverified`/`mixed` — честный результат, не сбой:** противоречия показывай, не
+  сглаживай.
+- Шкала — [verification.md](../srezai-web/references/verification.md).
 
 ## Правила
 
-- `deep` и `verify` — последняя ступень; перед ними — бесплатный `get_usage`.
-- `unverified`/`mixed` — не факт. Ошибки и безопасность —
-  [errors.md](../srezai-web/references/errors.md), [security.md](../srezai-web/references/security.md).
+- `deep`/`verify` — последняя ступень; перед ними — `get_usage`.
+- Стоп: два независимых источника согласны; расхождения названы.
+- `answer`/`deep` — не источник (сверяй со страницами); цифры, даты, релизы —
+  официальный домен.
+- Каждый тезис — inline-ссылка; пять шагов —
+  [research-workflow.md](references/research-workflow.md); ошибки —
+  [errors.md](../srezai-web/references/errors.md),
+  [security.md](../srezai-web/references/security.md).
+
+{{HANDOFF}}
 
 ## Версия
 

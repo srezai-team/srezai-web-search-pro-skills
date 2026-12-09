@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "budget": {
-    "descriptions_chars": 3300,
-    "skill_md_chars": 4600,
+    "descriptions_chars": 3700,
+    "skill_md_chars": 5300,
     "reference_chars": 4800,
     "extra_reference_chars": 8200
   },
@@ -11,116 +11,381 @@
       "name": "srezai-web",
       "kind": "toolset",
       "title": "srezai-web — веб-доступ для агентов: точка входа",
-      "description": "Веб-доступ srezai: какой канал выбрать (CLI, MCP, REST), ключ и оплата, пробный режим, экономия кредитов, бюджет задачи, что делать с 401/402/429. Триггеры: «настрой srezai», «почему 401», «сколько потрачу». English: srezai setup, keys, billing, budget, credits.",
+      "description": "Веб-доступ для ИИ-агентов (MCP, CLI, API): ключ, тарифы, пробный режим, экономия кредитов, бюджет задачи, 401/402/429. Триггеры: «настрой srezai», «почему 401», «сколько потрачу». English: srezai setup, keys, billing, budget, credits.",
       "tools": [
         "get_usage"
       ],
       "order": 0,
+      "handoff": {
+        "takes": "канал, ключ, оплата",
+        "gives": "инструмент под задачу",
+        "not": "сами процедуры",
+        "next": [
+          {
+            "skill": "srezai-search",
+            "when": "нужны ссылки"
+          },
+          {
+            "skill": "srezai-read",
+            "when": "нужен текст"
+          },
+          {
+            "skill": "srezai-build",
+            "when": "встроить в код"
+          }
+        ]
+      },
+      "negative": [
+        "конкретной страницы и факта",
+        "кода и релиза"
+      ],
       "mcp_examples": [
         "web_search",
         "read_url",
         "map",
         "verify_claim"
       ],
-      "call_table": "all"
+      "call_table": "all",
+      "emoji": "🧭"
     },
     {
       "name": "srezai-search",
       "kind": "toolset",
       "title": "srezai-search — найти ссылки, факты, документы и картинки",
-      "description": "Поиск в вебе через srezai: ссылки, факты, сниппеты, свежие новости, картинки, документы (PDF). Триггеры: «найди», «поищи в интернете», «какие источники», «новости за неделю», «найди PDF на сайте». Полный текст страницы — srezai-read. English: web search, document search, filetype search, news search, images, links, scrape SERP.",
+      "description": "Веб-поиск для ИИ-агентов (web search): ссылки, факты, новости, документы PDF, картинки. Триггеры: «найди», «поищи в интернете», «какие источники», «новости за неделю», «найди PDF на сайте». Полный текст — srezai-read. English: web search, news search, document search, images, links.",
       "tools": [
         "web_search",
         "image_search"
       ],
-      "order": 1
+      "order": 1,
+      "handoff": {
+        "takes": "запрос, операторы, фильтры",
+        "gives": "ссылки, сниппеты, документы, картинки",
+        "not": "полный текст и вывод",
+        "next": [
+          {
+            "skill": "srezai-read",
+            "when": "нужен текст или поля"
+          },
+          {
+            "skill": "srezai-site",
+            "when": "обход сайта"
+          },
+          {
+            "skill": "srezai-research",
+            "when": "вывод с цитатами"
+          }
+        ]
+      },
+      "negative": [
+        "субтитров YouTube",
+        "готового отчёта"
+      ],
+      "emoji": "🔍"
     },
     {
       "name": "srezai-read",
       "kind": "toolset",
       "title": "srezai-read — прочитать страницу, вытащить поля, увидеть вёрстку",
-      "description": "Чтение страниц через srezai: Markdown, PDF и Office, большая страница окнами по offset, пачки ссылок, 2–5 полей по JSON-схеме, скриншот вёрстки. Триггеры: «прочитай», «что на странице», «страница не влезла», «вытащи поля». English: read page, scrape page, PDF, extract fields, screenshot.",
+      "description": "Чтение страниц для ИИ-агентов (read page, scrape): Markdown, PDF и Office, окна по offset, пачки ссылок, 2–5 полей по схеме, скриншот вёрстки. Триггеры: «прочитай», «что на странице», «вытащи поля». English: read page, scrape page, PDF, extract fields, screenshot.",
       "tools": [
         "read_url",
         "read_urls",
         "extract",
         "fetch_page"
       ],
-      "order": 2
+      "order": 2,
+      "handoff": {
+        "takes": "известный адрес или ссылки",
+        "gives": "текст, поля, скриншот",
+        "not": "поиск и проверку",
+        "next": [
+          {
+            "skill": "srezai-search",
+            "when": "адреса ещё нет"
+          },
+          {
+            "skill": "srezai-site",
+            "when": "нужен раздел"
+          }
+        ]
+      },
+      "negative": [
+        "поиска без адреса",
+        "структуры сайта"
+      ],
+      "emoji": "📄"
     },
     {
       "name": "srezai-site",
       "kind": "toolset",
       "title": "srezai-site — карта сайта, документы и обход раздела",
-      "description": "Карта и обход сайта: разделы и адреса, объём, поиск файлов (PDF, прайсы, каталоги), чтение раздела целиком, обход документации. Триггеры: «какие страницы на сайте», «обойди сайт», «собери раздел», «все события с агрегатора», «найди прайсы на сайте». English: site map, find PDFs, site document search, crawl website, sitemap, scrape section.",
+      "description": "Карта и обход сайта (site map, crawl): разделы и адреса, объём, PDF-прайсы и каталоги, чтение раздела целиком, документация. Триггеры: «какие страницы на сайте», «обойди сайт», «найди прайсы». English: site map, crawl website, sitemap, find PDFs.",
       "tools": [
         "map",
         "crawl"
       ],
-      "order": 3
+      "order": 3,
+      "handoff": {
+        "takes": "адрес и границы раздела",
+        "gives": "карту и раздел целиком",
+        "not": "обход без лимита",
+        "next": [
+          {
+            "skill": "srezai-read",
+            "when": "читать найденное"
+          },
+          {
+            "skill": "srezai-search",
+            "when": "нужны факты"
+          }
+        ]
+      },
+      "negative": [
+        "одной страницы",
+        "поиска по вебу"
+      ],
+      "emoji": "🗺️"
     },
     {
       "name": "srezai-research",
       "kind": "toolset",
       "title": "srezai-research — проверить факт, собрать ответ, исследовать тему",
-      "description": "Проверка и синтез: вердикт по факту с цитатами (verify до текста), готовый ответ по источникам, глубокое исследование. Триггеры: «проверь факт», «проверь до текста», «собери ответ», «исследуй тему». English: fact check, verify claim, deep research, cited answer.",
+      "description": "Проверка фактов с цитатами (fact check, verify claim): вердикт по утверждению, готовый ответ по источникам, глубокое исследование. Триггеры: «проверь факт», «собери ответ», «исследуй тему». English: fact check, verify claim, cited answer, deep research.",
       "tools": [
         "verify_claim",
         "answer_search",
         "deep_research"
       ],
-      "order": 4
+      "order": 4,
+      "handoff": {
+        "takes": "утверждение или вопрос",
+        "gives": "вердикт с цитатами, ответ",
+        "not": "поиск и чтение",
+        "next": [
+          {
+            "skill": "srezai-search",
+            "when": "не хватает источников"
+          },
+          {
+            "skill": "srezai-report",
+            "when": "нужен отчёт"
+          }
+        ]
+      },
+      "negative": [
+        "списка ссылок",
+        "отчёта по формату"
+      ],
+      "emoji": "✅"
     },
     {
       "name": "srezai-report",
       "kind": "guide",
       "title": "srezai-report — прикладные отчёты: матрица, компания, рынок, поставщики",
-      "description": "Прикладные отчёты «под задачу» на данных srezai: конкурентная матрица, карточка компании, обзор рынка, сравнение поставщиков (Китай и не только) — с таблицей, inline-источниками и разделом «не проверено». Триггеры: «сравни конкурентов», «изучи компанию», «оцени рынок», «сравни поставщиков», «найди фабрику». English: competitor matrix, company research, market scan, supplier comparison, sourcing.",
+      "description": "Прикладные отчёты для ИИ-агентов (research report): матрица конкурентов, карточка компании, обзор рынка, сравнение поставщиков. Триггеры: «сравни конкурентов», «изучи компанию», «оцени рынок». English: competitor matrix, company research, market scan.",
       "tools": [],
-      "order": 5
+      "order": 5,
+      "handoff": {
+        "takes": "широкий запрос и формат",
+        "gives": "итог, таблицу, пробелы",
+        "not": "сырые вызовы вместо результата",
+        "next": [
+          {
+            "skill": "srezai-research",
+            "when": "проверить до текста"
+          },
+          {
+            "skill": "srezai-china-sourcing",
+            "when": "закупки в Китае"
+          }
+        ]
+      },
+      "negative": [
+        "одного факта",
+        "текста страницы"
+      ],
+      "emoji": "📊"
     },
     {
       "name": "srezai-transcript",
       "kind": "toolset",
       "title": "srezai-transcript — субтитры и текст видео YouTube",
-      "description": "Субтитры и текст видео YouTube: конспект, цитата с таймкодом, длинные записи до 200 тыс. символов. Триггеры: «субтитры», «о чём видео», «цитата из видео», «что сказали в ролике». English: YouTube transcript, video quote, timestamp.",
+      "description": "Субтитры и текст YouTube (youtube transcript): таймкоды, окна from/to, конспект и цитаты из ролика. Триггеры: «субтитры», «о чём видео», «цитата из видео». English: youtube transcript, video quote, timestamp.",
       "tools": [
         "yt_srt"
       ],
-      "order": 6
+      "order": 6,
+      "handoff": {
+        "takes": "ссылку на ролик YouTube",
+        "gives": "субтитры и таймкоды",
+        "not": "диаризацию и видео не с YouTube",
+        "next": [
+          {
+            "skill": "srezai-research",
+            "when": "проверить утверждение"
+          },
+          {
+            "skill": "srezai-read",
+            "when": "нужен текст статьи"
+          }
+        ]
+      },
+      "negative": [
+        "VK, Rutube и файлов",
+        "прямого эфира и роликов без субтитров",
+        "проверки факта из ролика"
+      ],
+      "emoji": "🎬"
     },
     {
       "name": "srezai-build",
       "kind": "guide",
       "title": "srezai-build — встроить srezai в код продукта",
-      "description": "Интеграция srezai в код: каналы CLI/MCP/REST, ключ и Bearer, ошибки 401/402/429, таймауты, идемпотентность, примеры Node/Python/curl, чек-лист релиза. Триггеры: «встроить srezai», «SDK», «своя интеграция». English: srezai API integration, SDK, REST, MCP server, Claude Code, Codex.",
+      "description": "Интеграция srezai в код (SDK, API integration): MCP/CLI/REST, ключ и Bearer, ошибки 401/402/429, таймауты, идемпотентность. Триггеры: «встроить srezai», «своя интеграция». English: srezai API integration, SDK, REST.",
       "tools": [],
-      "order": 7
+      "order": 7,
+      "handoff": {
+        "takes": "код сервиса и требования",
+        "gives": "адаптер, ретраи, бюджет",
+        "not": "результаты поиска и отчёты",
+        "next": [
+          {
+            "skill": "srezai-web",
+            "when": "каналы и тарифы"
+          },
+          {
+            "skill": "srezai-eval",
+            "when": "оценить качество"
+          }
+        ]
+      },
+      "negative": [
+        "разового вызова из чата",
+        "сравнения провайдеров"
+      ],
+      "emoji": "🛠️"
     },
     {
       "name": "srezai-migrate",
       "kind": "guide",
       "title": "srezai-migrate — переезд с другого провайдера на srezai",
-      "description": "Переезд на srezai с Tavily, Firecrawl, Exa или SerpAPI: таблица соответствия инструментов, чего у нас нет, grep остатков, чек-лист миграции. Триггеры: «переезд с Tavily», «заменить Firecrawl», «switch provider». English: migrate from Tavily, Firecrawl, Exa, SerpAPI, switch provider.",
+      "description": "Переезд на srezai с Tavily, Firecrawl, Exa или SerpAPI (migration): таблица соответствия, чего нет, чек-лист. Триггеры: «переезд с Tavily», «заменить Firecrawl». English: migrate from Tavily, Firecrawl, Exa, SerpAPI.",
       "tools": [],
-      "order": 8
+      "order": 8,
+      "handoff": {
+        "takes": "текущего провайдера и вызовы",
+        "gives": "таблицу соответствия, план",
+        "not": "мониторы и семантику",
+        "next": [
+          {
+            "skill": "srezai-build",
+            "when": "встроить srezai"
+          },
+          {
+            "skill": "srezai-eval",
+            "when": "сравнить провайдеров"
+          }
+        ]
+      },
+      "negative": [
+        "интеграции с нуля",
+        "оценки качества"
+      ],
+      "emoji": "🚚"
     },
     {
       "name": "srezai-eval",
       "kind": "guide",
       "user_invocable": true,
       "title": "srezai-eval — воспроизводимая оценка качества поиска",
-      "description": "Воспроизводимая оценка качества поиска: датасет, манифест, ≥3 прогона, судья, p50/p95, учёт фейлов, отчёт «качество × цена × латентность». Вызывается человеком. Триггеры: «бенчмарк», «bake-off», «сравни провайдеров». English: search evaluation, benchmark, bake-off.",
+      "description": "Оценка качества поиска (eval, benchmark): датасет, метрики, воспроизводимость, артефакты прогона. Триггеры: «сравни провайдеров», «замерь качество поиска». English: search quality evaluation, benchmark, dataset.",
       "tools": [],
-      "order": 9
+      "order": 9,
+      "handoff": {
+        "takes": "вопросы, гипотезу, бюджет",
+        "gives": "прогон и отчёт с цифрами",
+        "not": "готовые факты",
+        "next": [
+          {
+            "skill": "srezai-search",
+            "when": "инструменты прогона"
+          },
+          {
+            "skill": "srezai-web",
+            "when": "цены и экономика"
+          }
+        ]
+      },
+      "negative": [
+        "разового поиска",
+        "сравнений без прогона"
+      ],
+      "emoji": "📐"
     },
     {
       "name": "srezai-china-sourcing",
       "kind": "guide",
       "title": "srezai-china-sourcing — поставщики и закупки в Китае",
-      "description": "Поставщики и закупки в Китае: поиск фабрик и рынков (1688, Alibaba, Yiwu, Гуанчжоу), карточка поставщика по схеме (MOQ, FOB, адрес, контакты), проверка юрлица и адреса, чек-лист отбора. English: China supplier search, sourcing, factory finder, 1688, Alibaba.",
+      "description": "Поставщики и закупки в Китае (China sourcing): 1688, Alibaba, Yiwu, карточка поставщика (MOQ, FOB), проверка юрлица. Триггеры: «найди фабрику», «поставщики Китая». English: China suppliers, sourcing, factory finder, 1688, Alibaba.",
       "tools": [],
-      "order": 10
+      "order": 10,
+      "handoff": {
+        "takes": "товар, город, объём, MOQ",
+        "gives": "кандидатов с полями",
+        "not": "переговоры и гарантии",
+        "next": [
+          {
+            "skill": "srezai-report",
+            "when": "нужен отчёт-сравнение"
+          },
+          {
+            "skill": "srezai-research",
+            "when": "проверить юрлицо"
+          }
+        ]
+      },
+      "negative": [
+        "общих отчётов по рынку",
+        "проверки одного факта"
+      ],
+      "emoji": "🏭"
+    },
+    {
+      "name": "srezai-visibility",
+      "kind": "guide",
+      "title": "srezai-visibility — видимость в ответах AI: AEO/GEO-аудит",
+      "description": "Видимость в ответах AI (AEO/GEO): называют ли ChatGPT, Perplexity, Claude, Gemini ваш бренд; промпты Learning/Choosing/Doing/Branded; разрывы и цитируемые источники; llms.txt, robots. Триггеры: «почему нас не называют», «AEO», «GEO». English: AI visibility, AEO, GEO, llmstxt, answer engine.",
+      "tools": [],
+      "order": 11,
+      "handoff": {
+        "takes": "бренд и сайт, рынок, язык, термины, конкуренты",
+        "gives": "промпты, разрывы, типы цитат, 1–3 действия",
+        "not": "починки сайта, публикации, гарантий попадания",
+        "next": [
+          {
+            "skill": "srezai-read",
+            "when": "страницы из цитат"
+          },
+          {
+            "skill": "srezai-site",
+            "when": "llms.txt, robots, schema"
+          },
+          {
+            "skill": "srezai-report",
+            "when": "отчёт по разрывам"
+          }
+        ]
+      },
+      "negative": [
+        "SEO-аудита и позиций",
+        "аналитики и рекламы"
+      ],
+      "emoji": "📈"
     }
-  ]
+  ],
+  "package": {
+    "homepage": "https://srezai.ru/docs/skills",
+    "primaryEnv": "SREZAI_API_KEY"
+  }
 }

@@ -73,6 +73,8 @@ license: Apache-2.0
   [../srezai-web/references/security.md](../srezai-web/references/security.md).
 - Лестница цен и как не переплатить — [../srezai-web/references/economy.md](../srezai-web/references/economy.md).
 
+{{HANDOFF}}
+
 ## Версия
 
 Скиллы {{VERSION}}.

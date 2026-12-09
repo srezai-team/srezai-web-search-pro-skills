@@ -16,7 +16,7 @@ JSON-схеме, проверка утверждений с дословными
 идут только на srezai.ru, ключ не печатается; в телеметрию уходит лишь имя
 клиента и скилла (см. X-Client), без текста запросов.
 
-## Skills (11 narrow skills, Apache-2.0)
+## Skills (12 narrow skills, Apache-2.0)
 
 ```bash
 npx skills add srezai-team/srezai-web-search-pro-skills
@@ -33,6 +33,7 @@ npx skills add srezai-team/srezai-web-search-pro-skills
 - srezai-migrate: переезд с другого провайдера на srezai
 - srezai-eval: воспроизводимая оценка качества поиска
 - srezai-china-sourcing: поставщики и закупки в Китае
+- srezai-visibility: видимость в ответах AI: AEO/GEO-аудит
 
 ## Tools
 
@@ -50,4 +51,4 @@ npx skills add srezai-team/srezai-web-search-pro-skills
 - yt_srt: YouTube video text: transcripts, summaries, quotes. Price: 1 credit per video; 15 with speaker labeling.
 - get_usage: Check balance, remaining quota, spend and the price list. Price: free; does not use the quota.
 
-Generated from src/tools.json v0.7.7.
+Generated from src/tools.json v0.8.2.

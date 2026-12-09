@@ -82,6 +82,8 @@ IP (`X-Srezai-Mode: trial`); для прода это не замена ключ
 Чек-лист перед релизом — [references/checklist.md](references/checklist.md).
 Оценка после встройки — [../srezai-eval/SKILL.md](../srezai-eval/SKILL.md).
 
+{{HANDOFF}}
+
 ## Версия
 
 Скиллы {{VERSION}}.

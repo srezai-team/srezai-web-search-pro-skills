@@ -1,7 +1,16 @@
 ---
 name: srezai-build
-description: "Интеграция srezai в код: каналы CLI/MCP/REST, ключ и Bearer, ошибки 401/402/429, таймауты, идемпотентность, примеры Node/Python/curl, чек-лист релиза. Триггеры: «встроить srezai», «SDK», «своя интеграция». English: srezai API integration, SDK, REST, MCP server, Claude Code, Codex."
+description: "Интеграция srezai в код (SDK, API integration): MCP/CLI/REST, ключ и Bearer, ошибки 401/402/429, таймауты, идемпотентность. Триггеры: «встроить srezai», «своя интеграция». English: srezai API integration, SDK, REST."
 license: Apache-2.0
+metadata:
+  openclaw:
+    emoji: "🛠️"
+    homepage: "https://srezai.ru/docs/skills"
+    primaryEnv: SREZAI_API_KEY
+    envVars:
+      - name: SREZAI_API_KEY
+        required: false
+        description: "Ключ srezai. Без ключа работает пробный режим: search, read, transcript — 25 запросов в сутки на IP."
 ---
 
 # srezai-build — встроить srezai в продуктовый код
@@ -88,6 +97,14 @@ IP (`X-Srezai-Mode: trial`); для прода это не замена ключ
 Чек-лист перед релизом — [references/checklist.md](references/checklist.md).
 Оценка после встройки — [../srezai-eval/SKILL.md](../srezai-eval/SKILL.md).
 
+## Передача
+
+- **Берёт:** код сервиса и требования
+- **Даёт:** адаптер, ретраи, бюджет
+- **Не даёт:** результаты поиска и отчёты
+- **Не для:** разового вызова из чата; сравнения провайдеров
+- **Дальше:** [srezai-web](../srezai-web/SKILL.md) — каналы и тарифы; [srezai-eval](../srezai-eval/SKILL.md) — оценить качество
+
 ## Версия
 
-Скиллы 0.7.7.
+Скиллы 0.8.2.

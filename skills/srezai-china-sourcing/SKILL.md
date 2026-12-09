@@ -1,7 +1,16 @@
 ---
 name: srezai-china-sourcing
-description: "Поставщики и закупки в Китае: поиск фабрик и рынков (1688, Alibaba, Yiwu, Гуанчжоу), карточка поставщика по схеме (MOQ, FOB, адрес, контакты), проверка юрлица и адреса, чек-лист отбора. English: China supplier search, sourcing, factory finder, 1688, Alibaba."
+description: "Поставщики и закупки в Китае (China sourcing): 1688, Alibaba, Yiwu, карточка поставщика (MOQ, FOB), проверка юрлица. Триггеры: «найди фабрику», «поставщики Китая». English: China suppliers, sourcing, factory finder, 1688, Alibaba."
 license: Apache-2.0
+metadata:
+  openclaw:
+    emoji: "🏭"
+    homepage: "https://srezai.ru/docs/skills"
+    primaryEnv: SREZAI_API_KEY
+    envVars:
+      - name: SREZAI_API_KEY
+        required: false
+        description: "Ключ srezai. Без ключа работает пробный режим: search, read, transcript — 25 запросов в сутки на IP."
 ---
 
 # srezai-china-sourcing — поставщики и закупки в Китае
@@ -61,7 +70,16 @@ license: Apache-2.0
 | [`srezai-migrate`](../srezai-migrate/SKILL.md) | переезд с другого провайдера на srezai |
 | [`srezai-eval`](../srezai-eval/SKILL.md) | воспроизводимая оценка качества поиска |
 | [`srezai-china-sourcing`](../srezai-china-sourcing/SKILL.md) | поставщики и закупки в Китае |
+| [`srezai-visibility`](../srezai-visibility/SKILL.md) | видимость в ответах AI: AEO/GEO-аудит |
+
+## Передача
+
+- **Берёт:** товар, город, объём, MOQ
+- **Даёт:** кандидатов с полями
+- **Не даёт:** переговоры и гарантии
+- **Не для:** общих отчётов по рынку; проверки одного факта
+- **Дальше:** [srezai-report](../srezai-report/SKILL.md) — нужен отчёт-сравнение; [srezai-research](../srezai-research/SKILL.md) — проверить юрлицо
 
 ## Версия
 
-Скиллы 0.7.7.
+Скиллы 0.8.2.

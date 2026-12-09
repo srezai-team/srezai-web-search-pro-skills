@@ -1,6 +1,6 @@
 {
   "name": "srezai-skills",
-  "version": "0.7.7",
+  "version": "0.8.2",
   "description": "Веб-доступ для агентов через srezai: поиск, чтение страниц, карты сайтов, извлечение по схеме, проверка фактов, готовые ответы и глубокие исследования.",
   "author": {
     "name": "srezai",
@@ -29,6 +29,7 @@
     "./skills/srezai-build",
     "./skills/srezai-migrate",
     "./skills/srezai-eval",
-    "./skills/srezai-china-sourcing"
+    "./skills/srezai-china-sourcing",
+    "./skills/srezai-visibility"
   ]
 }

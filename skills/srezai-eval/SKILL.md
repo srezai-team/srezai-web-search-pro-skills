@@ -1,7 +1,16 @@
 ---
 name: srezai-eval
-description: "Воспроизводимая оценка качества поиска: датасет, манифест, ≥3 прогона, судья, p50/p95, учёт фейлов, отчёт «качество × цена × латентность». Вызывается человеком. Триггеры: «бенчмарк», «bake-off», «сравни провайдеров». English: search evaluation, benchmark, bake-off."
+description: "Оценка качества поиска (eval, benchmark): датасет, метрики, воспроизводимость, артефакты прогона. Триггеры: «сравни провайдеров», «замерь качество поиска». English: search quality evaluation, benchmark, dataset."
 license: Apache-2.0
+metadata:
+  openclaw:
+    emoji: "📐"
+    homepage: "https://srezai.ru/docs/skills"
+    primaryEnv: SREZAI_API_KEY
+    envVars:
+      - name: SREZAI_API_KEY
+        required: false
+        description: "Ключ srezai. Без ключа работает пробный режим: search, read, transcript — 25 запросов в сутки на IP."
 disable-model-invocation: true
 ---
 
@@ -80,6 +89,14 @@ disable-model-invocation: true
 [../srezai-research/SKILL.md](../srezai-research/SKILL.md); цены и экономика —
 [../srezai-web/references/economy.md](../srezai-web/references/economy.md).
 
+## Передача
+
+- **Берёт:** вопросы, гипотезу, бюджет
+- **Даёт:** прогон и отчёт с цифрами
+- **Не даёт:** готовые факты
+- **Не для:** разового поиска; сравнений без прогона
+- **Дальше:** [srezai-search](../srezai-search/SKILL.md) — инструменты прогона; [srezai-web](../srezai-web/SKILL.md) — цены и экономика
+
 ## Версия
 
-Скиллы 0.7.7.
+Скиллы 0.8.2.
