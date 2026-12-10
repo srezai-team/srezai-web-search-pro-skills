@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "budget": {
-    "descriptions_chars": 3700,
+    "descriptions_chars": 4300,
     "skill_md_chars": 5800,
     "reference_chars": 4800,
     "extra_reference_chars": 8200
@@ -494,6 +494,70 @@
         "личных данных частных лиц",
         "обхода капч и сбора закрытых баз"
       ]
+    },
+    {
+      "name": "srezai-job-search",
+      "kind": "guide",
+      "title": "srezai-job-search — поиск работы: вакансии, отбор, сопроводительное",
+      "description": "Поиск работы (job search) на hh.ru, hh.kz, Habr Career, LinkedIn и в Telegram: выдача, карточки вакансий, скоринг fit, сопроводительное, трекер откликов. Триггеры: «найди вакансии», «поиск работы», «подходит ли вакансия», «сопроводительное». English: job search, vacancies, hh.ru, application tracker.",
+      "tools": [],
+      "order": 12,
+      "handoff": {
+        "takes": "роль, стек, вилка, формат, гео, стоп-лист",
+        "gives": "шортлист вакансий, карточки, письма, трекер",
+        "not": "автооткликов и гарантий оффера",
+        "next": [
+          {
+            "skill": "srezai-job-market",
+            "when": "нужны зарплаты по рынку"
+          },
+          {
+            "skill": "srezai-report",
+            "when": "оформить шортлист отчётом"
+          },
+          {
+            "skill": "srezai-research",
+            "when": "проверить компанию или факт"
+          }
+        ]
+      },
+      "negative": [
+        "зарплатной аналитики по рынку",
+        "автооткликов и переписки с рекрутёрами"
+      ],
+      "emoji": "💼"
+    },
+    {
+      "name": "srezai-job-market",
+      "kind": "guide",
+      "title": "srezai-job-market — рынок труда: спрос и зарплаты по срезу",
+      "description": "Рынок труда (job market): зарплаты p25/median/p75, спрос по стеку, топ работодателей и доля удалёнки — срез по hh.ru, Habr Career, trudvsem. Триггеры: «сколько платят», «зарплаты по грейдам», «спрос на стек». English: salary research, job market analysis, hiring demand.",
+      "tools": [],
+      "order": 13,
+      "handoff": {
+        "takes": "роль, регион, грейд, формат, период",
+        "gives": "цифры с методом и выборкой, таблицы",
+        "not": "одной вакансии и отклика",
+        "next": [
+          {
+            "skill": "srezai-report",
+            "when": "оформить отчёт"
+          },
+          {
+            "skill": "srezai-job-search",
+            "when": "найти вакансии по срезу"
+          },
+          {
+            "skill": "srezai-research",
+            "when": "проверить факт или компанию"
+          }
+        ]
+      },
+      "negative": [
+        "одной вакансии",
+        "поиска и отклика"
+      ],
+      "emoji": "📊"
     }
   ],
   "package": {

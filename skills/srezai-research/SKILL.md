@@ -126,4 +126,4 @@ srezai deep "тема" --async → srezai deep status <ticket>
 
 ## Версия
 
-Скиллы 0.9.1.
+Скиллы 0.10.0.

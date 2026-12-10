@@ -35,6 +35,14 @@
       "skills": [
         "srezai-china-sourcing"
       ]
+    },
+    {
+      "title": "Jobs",
+      "description": "Поиск работы и аналитика рынка труда: вакансии, зарплаты, отклики",
+      "skills": [
+        "srezai-job-search",
+        "srezai-job-market"
+      ]
     }
   ]
 }

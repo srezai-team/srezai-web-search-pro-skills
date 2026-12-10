@@ -36,6 +36,8 @@ metadata:
 | [`srezai-workflow-seo-audit`](../srezai-workflow-seo-audit/SKILL.md) | технический SEO-аудит с доказательствами |
 | [`srezai-workflow-competitors`](../srezai-workflow-competitors/SKILL.md) | матрица конкурентов с источниками |
 | [`srezai-workflow-lead-gen`](../srezai-workflow-lead-gen/SKILL.md) | компании и публичные контакты |
+| [`srezai-job-search`](../srezai-job-search/SKILL.md) | поиск работы: вакансии, отбор, сопроводительное |
+| [`srezai-job-market`](../srezai-job-market/SKILL.md) | рынок труда: спрос и зарплаты по срезу |
 
 ## Как позвать: MCP → CLI → REST
 
@@ -51,8 +53,8 @@ metadata:
   на IP. Остальные команды требуют ключ.
 - Ключ: `SREZAI_API_KEY` или `~/.config/srezai/config.json` (chmod 600).
   Никогда не вставляй ключ в чат, в файлы скиллов и в коммиты.
-- Новый агентский аккаунт: `srezai register --email you@example.com` → ключ
-  (показывается один раз), 20 стартовых кредитов и ссылка на оплату без входа.
+- Новый аккаунт: `srezai register --email you@example.com` → ключ
+  (один раз), 20 стартовых кредитов и ссылка на оплату без входа.
 - `srezai boot` — ключ, режим, база и потолок бюджета одним JSON;
   `srezai whoami` — только ключ и адрес. Баланс и квота — MCP `get_usage`
   (бесплатно) или кабинет.
@@ -104,4 +106,4 @@ metadata:
 
 ## Версия
 
-Скиллы 0.9.1. CLI `srezai` 0.1.2+ (`status`/`error_code`, `boot`); старее — `npx srezai-cli@latest`.
+Скиллы 0.10.0. CLI `srezai` 0.1.2+ (`status`/`error_code`, `boot`); старее — `npx srezai-cli@latest`.
