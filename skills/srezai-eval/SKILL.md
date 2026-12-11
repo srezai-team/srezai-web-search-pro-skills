@@ -99,4 +99,4 @@ disable-model-invocation: true
 
 ## Версия
 
-Скиллы 0.11.1.
+Скиллы 0.11.2.

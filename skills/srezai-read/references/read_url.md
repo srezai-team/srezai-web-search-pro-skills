@@ -31,4 +31,4 @@ MCP: `read_url` · REST: `POST /api/v1/read` (база https://srezai.ru) с Bea
 
 Скилл: [../SKILL.md](../SKILL.md) · оглавление: [../../../docs/tools.md](../../../docs/tools.md).
 
-<!-- сгенерировано из src/tools.json v0.11.1 (2026-12-11); руками не править -->
+<!-- сгенерировано из src/tools.json v0.11.2 (2026-12-11); руками не править -->

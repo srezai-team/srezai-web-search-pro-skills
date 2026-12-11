@@ -7,8 +7,8 @@
 
 | Источник | Что даёт | Как звать | Примечание |
 |---|---|---|---|
-| **hh.ru** | крупнейшая база RU | `https://hh.ru/search/vacancy?text=<q>&area=<id>` | выдача и карточка `/vacancy/<id>` читаются; формат проверять по тексту карточки |
-| **hh.ru RSS** | свежие вакансии без JS | `https://hh.ru/search/vacancy/rss?text=<q>&area=<id>` | недокументирован; 200 с сервера; фильтры `text`, `area`, `professional_role`, `order_by` |
+| **hh.ru** | крупнейшая база RU | `https://hh.ru/search/vacancy?text=<q>&area=<id>` | **HTML-выдача через `read_url` идёт текстом без ссылок** — для ссылок и перехода к карточке бери RSS (ниже); HTML — для числа вакансий и фильтров |
+| **hh.ru RSS** | свежие вакансии без JS | `https://hh.ru/search/vacancy/rss?text=<q>&area=<id>` | ~20 позиций на запрос, отдаёт `<link>`, компанию, регион, вилку, дату; фильтры `text`, `area`, `professional_role`, `order_by`; пагинация недокументирована — сужай запрос |
 | **hh.kz** | Казахстан/Узбекистан | `https://hh.kz/search/vacancy?text=<q>` | тот же движок; удалённых KZ-вакансий мало, много зеркал РФ |
 | **Habr Career** | IT/продукт/дизайн, лучше сигнал | `https://career.habr.com/vacancies?q=<q>&type=all` | JSON: `https://career.habr.com/api/frontend/vacancies?q=<q>&page=1` → `id`, `href`, `title`, `remoteWork`, `salary`, `skills`, `qualification` |
 | **Telegram** | свежаки из каналов | `https://t.me/s/<channel>` | только живые каналы (см. ниже); полный текст поста, много дублей hh |
@@ -34,8 +34,9 @@
 - Закрытое превью (302, `t.me/s/` не отдаёт): `forpython_jobs`, `jobpython`,
   `ai_jobs`, `vakansii_ai`, `devops_jobs`, `infosec_jobs`, `devops_ru`, `aijobs`,
   `remote_jobs`, `ml_jobs_ru`, `ai_jobs_ru`, `neural_jobs_ru`, `true_remote_jobs`.
-- Правило: перед чтением — последний пост и дата; нет постов за 2 недели → канал
-  не использовать. Поиск `t.me/s/<channel>?q=` не проверен — не обещать.
+- Правило: ориентир свежести — **дата последнего поста**, а не `updatedAt`
+  страницы (у живых каналов метаданные бывают старее постов). Нет постов за
+  2 недели → канал не использовать. Поиск `t.me/s/<channel>?q=` не проверен — не обещать.
 
 ## Резюме hh
 
