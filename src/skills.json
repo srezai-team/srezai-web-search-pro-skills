@@ -2,7 +2,7 @@
   "schema": 1,
   "budget": {
     "descriptions_chars": 4300,
-    "skill_md_chars": 5800,
+    "skill_md_chars": 6000,
     "reference_chars": 4800,
     "extra_reference_chars": 8200
   },
@@ -499,7 +499,7 @@
       "name": "srezai-job-search",
       "kind": "guide",
       "title": "srezai-job-search — поиск работы: вакансии, отбор, сопроводительное",
-      "description": "Поиск работы (job search) на hh.ru, hh.kz, Habr Career, LinkedIn и в Telegram: выдача, карточки вакансий, скоринг fit, сопроводительное, трекер откликов. Триггеры: «найди вакансии», «поиск работы», «подходит ли вакансия», «сопроводительное». English: job search, vacancies, hh.ru, application tracker.",
+      "description": "Поиск работы (job search) на hh.ru, hh.kz, Habr Career, LinkedIn и в Telegram: вакансии, скоринг fit, аудит резюме, сопроводительное, трекер. Триггеры: «найди вакансии», «поиск работы», «что поменять в резюме». English: job search, vacancies, hh.ru, resume audit, tracker.",
       "tools": [],
       "order": 12,
       "handoff": {

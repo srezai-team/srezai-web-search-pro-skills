@@ -106,4 +106,4 @@ metadata:
 
 ## Версия
 
-Скиллы 0.10.0. CLI `srezai` 0.1.2+ (`status`/`error_code`, `boot`); старее — `npx srezai-cli@latest`.
+Скиллы 0.11.0. CLI `srezai` 0.1.2+ (`status`/`error_code`, `boot`); старее — `npx srezai-cli@latest`.

@@ -1,6 +1,6 @@
 ---
 name: srezai-job-search
-description: "Поиск работы (job search) на hh.ru, hh.kz, Habr Career, LinkedIn и в Telegram: выдача, карточки вакансий, скоринг fit, сопроводительное, трекер откликов. Триггеры: «найди вакансии», «поиск работы», «подходит ли вакансия», «сопроводительное». English: job search, vacancies, hh.ru, application tracker."
+description: "Поиск работы (job search) на hh.ru, hh.kz, Habr Career, LinkedIn и в Telegram: вакансии, скоринг fit, аудит резюме, сопроводительное, трекер. Триггеры: «найди вакансии», «поиск работы», «что поменять в резюме». English: job search, vacancies, hh.ru, resume audit, tracker."
 license: Apache-2.0
 metadata:
   openclaw:
@@ -34,12 +34,14 @@ metadata:
 - «подходит ли мне», «сравни вакансии» — карточка и скоринг
   ([scoring.md](references/scoring.md)).
 - «сопроводительное под вакансию» — [letter.md](references/letter.md).
+- «что поменять в резюме», «почему не зовут» — аудит по [resume.md](references/resume.md).
 - Не для: зарплат по рынку (→ `srezai-job-market`), автооткликов — их нет.
 
 ## Порядок
 
-1. **Профиль.** Роль, стек, грейд, вилка (gross/net), формат, гео и право
-   работать, стоп-лист. Записать в `JOB-SEARCH.md` — не переспрашивать.
+1. **Профиль и резюме.** Прочитать резюме (`?print=true`), аудит по
+   [resume.md](references/resume.md); из фактов — профиль: роль, стек, грейд,
+   вилка (gross/net), формат, гео, стоп-лист. Записать в `JOB-SEARCH.md`.
 2. **Источники по цене.** Страницы поиска (1 кредит): hh.ru → hh.kz → Habr
    Career → Telegram → LinkedIn; фиды — только где есть. Карточки —
    `read_url`/`extract`, не обход сайта.
@@ -53,6 +55,8 @@ metadata:
 6. **Письмо** — только для strong, по [letter.md](references/letter.md).
 7. **Трекер.** `found → shortlisted → letter-ready → sent → reply/reject`,
    дата и ссылка; «отправлено» — после подтверждения человеком.
+8. **Перед откликом — резюме.** Правки P0 из аудита сделаны? Без этого письмо
+   не готовить: отклик по слабому резюме сжигает лимит и возвращается отказом.
 
 ## Правила
 
@@ -98,4 +102,4 @@ metadata:
 
 ## Версия
 
-Скиллы 0.10.0.
+Скиллы 0.11.0.
