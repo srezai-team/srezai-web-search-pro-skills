@@ -2,15 +2,19 @@
 
 ## [0.11.1] — 2026-12-11
 
-### Added
+### Changed
 
-- **`srezai-visibility` — учёт «соседей в ответе» (шаг 8):** по каждому промпту
-  фиксируется, кого назвали вместо бренда; частые чужаки расширяют рамку
-  конкурентов. Прямая идея из Website Auditor (spikeycoder) — но без их
-  платного MCP: у нас всё через answer_search/deep_research.
-- **Честный предел каналов:** Copilot и Google AI Overviews нашим прокси не
-  покрываются — это пишется в «Не проверено» отчёта. Прежний «Пределы данных»
-  ужат в «Каналы и пределы».
+- **`srezai-job-search/references/resume.md` переписан по бенчмарку 12 скиллов
+  оценки резюме.** Вместо простого чек-листа — два слоя: **Score 0–100** (оси
+  45% keyword coverage / 20% title-level / 20% experience / 15% responsibilities,
+  формула `0.6×coverage + 0.4×fit`) и **гейты** (ATS-parseability, truth-safety
+  с 5 статусами доказанности и «потолком глагола», tailoring-честность, формат).
+  Добавлены: таблица требований с дословной цитатой 5–25 слов, red flags с
+  severity, строка «Editing will not fix», **индекс интервьюируемости**, диф
+  per-criterion вместо только итогового score, RU/KZ-локализация (заголовок hh,
+  специализации, зарплата vs p25, совмещения) и антипаттерн рынка: не «оценивать»
+  цифры, а давать статус доказанности. Источники рубрики — aryzh/ats-resume-checker,
+  korey2028-prog/resume-claim-guard, Paramchoudhary/ResumeSkills, ivangdavila/resume.
 
 ## [0.11.0] — 2026-12-11
 
