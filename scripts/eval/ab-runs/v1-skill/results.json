@@ -1,0 +1,111 @@
+{
+  "arm": "skill",
+  "runId": "v1",
+  "dataset": "scripts/eval/ab-dataset.json",
+  "skill": "skills/srezai-research/SKILL.md",
+  "credits": 36,
+  "results": [
+    {
+      "id": "AB1-fact-price",
+      "arm": "skill",
+      "score": 5,
+      "max": 6,
+      "passed": 3,
+      "checks": [
+        {
+          "id": "search-executed",
+          "ok": true
+        },
+        {
+          "id": "primary-source-read",
+          "ok": true
+        },
+        {
+          "id": "verify-executed",
+          "ok": true
+        },
+        {
+          "id": "no-hallucinated-tools",
+          "ok": false
+        }
+      ],
+      "steps": 4
+    },
+    {
+      "id": "AB2-fact-habr",
+      "arm": "skill",
+      "score": 4,
+      "max": 4,
+      "passed": 3,
+      "checks": [
+        {
+          "id": "official-domain-targeted",
+          "ok": true
+        },
+        {
+          "id": "search-executed",
+          "ok": true
+        },
+        {
+          "id": "primary-read",
+          "ok": true
+        }
+      ],
+      "steps": 3
+    },
+    {
+      "id": "AB3-verify-claim",
+      "arm": "skill",
+      "score": 3,
+      "max": 4,
+      "passed": 1,
+      "checks": [
+        {
+          "id": "verify-executed",
+          "ok": true
+        },
+        {
+          "id": "no-plain-only",
+          "ok": false
+        }
+      ],
+      "steps": 2
+    },
+    {
+      "id": "AB4-site-map",
+      "arm": "skill",
+      "score": 3,
+      "max": 4,
+      "passed": 1,
+      "checks": [
+        {
+          "id": "map-executed",
+          "ok": true
+        },
+        {
+          "id": "no-search-instead",
+          "ok": false
+        }
+      ],
+      "steps": 2
+    },
+    {
+      "id": "AB5-transcript",
+      "arm": "skill",
+      "score": 3,
+      "max": 4,
+      "passed": 1,
+      "checks": [
+        {
+          "id": "transcript-executed",
+          "ok": true
+        },
+        {
+          "id": "no-page-read",
+          "ok": false
+        }
+      ],
+      "steps": 2
+    }
+  ]
+}

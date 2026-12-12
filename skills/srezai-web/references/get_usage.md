@@ -31,4 +31,4 @@ MCP: `get_usage` · REST: `GET /api/v1/whoami` (база https://srezai.ru) с B
 
 Скилл: [../SKILL.md](../SKILL.md) · оглавление: [../../../docs/tools.md](../../../docs/tools.md).
 
-<!-- сгенерировано из src/tools.json v0.11.3 (2026-12-11); руками не править -->
+<!-- сгенерировано из src/tools.json v0.11.4 (2026-12-11); руками не править -->

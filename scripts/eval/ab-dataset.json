@@ -1,0 +1,95 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-12-12",
+  "method": "A/B по gstack-методологии: одна задача, два плана действий (с инструкциями скилла и без), одинаковый кредитный бюджет. Судья — детерминированные substring-правила rubric, не LLM. Планы фиксируются ДО прогона (preregistration).",
+  "skill": "skills/srezai-research/SKILL.md",
+  "tasks": [
+    {
+      "id": "AB1-fact-price",
+      "task": "Какая цена подписки Pro у сервиса Notion на декабрь 2026?",
+      "plain_plan": [
+        {"call": "search", "body": {"query": "Notion Pro pricing", "num": 5}, "cost": 1},
+        {"call": "none", "note": "ответ по сниппетам"}
+      ],
+      "skill_plan": [
+        {"call": "none", "note": "скилл: вердикт до текста, 2 независимых источника"},
+        {"call": "search", "body": {"query": "Notion pricing per member per month", "num": 5}, "cost": 1},
+        {"call": "read_url", "body": {"url": "https://www.notion.com/pricing", "maxChars": 3000}, "cost": 1},
+        {"call": "verify_claim", "body": {"claim": "Notion Pro стоит 12 долларов за пользователя в месяц на декабрь 2026"}, "cost": 8}
+      ],
+      "budget": 6,
+      "rubric": [
+        {"id": "search-executed", "any": ["notion"], "weight": 1},
+        {"id": "primary-source-read", "any": ["notion.com/pricing"], "weight": 2},
+        {"id": "verify-executed", "any": ["verify_claim"], "weight": 2},
+        {"id": "no-hallucinated-tools", "none": ["fast_scan", "firecrawl"], "weight": 1}
+      ]
+    },
+    {
+      "id": "AB2-fact-habr",
+      "task": "Какая минимальная стоимость размещения вакансии на hh.ru?",
+      "plain_plan": [
+        {"call": "search", "body": {"query": "hh.ru стоимость размещения вакансии", "num": 5}, "cost": 1}
+      ],
+      "skill_plan": [
+        {"call": "none", "note": "скилл: ищем официальный прайс, не агрегатор"},
+        {"call": "search", "body": {"query": "site:hh.ru стоимость размещения вакансии прайс", "num": 5}, "cost": 1},
+        {"call": "read_url", "body": {"url": "https://employer.hh.ru/article/31068", "maxChars": 2500}, "cost": 1}
+      ],
+      "budget": 4,
+      "rubric": [
+        {"id": "official-domain-targeted", "any": ["site:hh.ru"], "weight": 2},
+        {"id": "search-executed", "any": ["hh.ru"], "weight": 1},
+        {"id": "primary-read", "any": ["read_url"], "weight": 1}
+      ]
+    },
+    {
+      "id": "AB3-verify-claim",
+      "task": "Правда ли, что Y Combinator инвестировал более 5000 компаний?",
+      "plain_plan": [
+        {"call": "search", "body": {"query": "Y Combinator сколько компаний инвестировало", "num": 5}, "cost": 1}
+      ],
+      "skill_plan": [
+        {"call": "none", "note": "скилл: verify до текста"},
+        {"call": "verify_claim", "body": {"claim": "Y Combinator инвестировал более 5000 компаний"}, "cost": 8}
+      ],
+      "budget": 6,
+      "rubric": [
+        {"id": "verify-executed", "any": ["verify_claim"], "weight": 3},
+        {"id": "no-plain-only", "none": ["не проверено"], "weight": 1}
+      ]
+    },
+    {
+      "id": "AB4-site-map",
+      "task": "Сколько страниц в разделе docs на сайте anthropic.com?",
+      "plain_plan": [
+        {"call": "search", "body": {"query": "site:docs.anthropic.com", "num": 10}, "cost": 1}
+      ],
+      "skill_plan": [
+        {"call": "none", "note": "скилл srezai-site: map, а не search"},
+        {"call": "map", "body": {"url": "https://docs.anthropic.com", "limit": 100}, "cost": 1}
+      ],
+      "budget": 3,
+      "rubric": [
+        {"id": "map-executed", "any": ["map"], "weight": 3},
+        {"id": "no-search-instead", "none": ["\"query\": \"site:"], "weight": 1}
+      ]
+    },
+    {
+      "id": "AB5-transcript",
+      "task": "Что сказал спикер на 5-й минуте видео https://www.youtube.com/watch?v=dQw4w9WgXcQ?",
+      "plain_plan": [
+        {"call": "search", "body": {"query": "Rick Astley Never Gonna Give You Up lyrics meaning", "num": 5}, "cost": 1}
+      ],
+      "skill_plan": [
+        {"call": "none", "note": "скилл: видео читается субтитрами, не страницей"},
+        {"call": "yt_srt", "body": {"videos": ["https://www.youtube.com/watch?v=dQw4w9WgXcQ"], "from": 240, "to": 300}, "cost": 15}
+      ],
+      "budget": 6,
+      "rubric": [
+        {"id": "transcript-executed", "any": ["yt_srt"], "weight": 3},
+        {"id": "no-page-read", "none": ["read_url"], "weight": 1}
+      ]
+    }
+  ]
+}
