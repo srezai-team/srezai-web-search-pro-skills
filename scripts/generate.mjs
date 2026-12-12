@@ -231,6 +231,14 @@ const howToCall = (skill) =>
     "3. **REST** — только HTTP: `POST https://srezai.ru/api/v1/…` с `Authorization: Bearer srz_live_…`.",
     "",
     "Каналы и таблица — [references/how-to-call.md](references/how-to-call.md).",
+    "",
+    "## Проверка установки (safe-режим)",
+    "",
+    `Рассчитан на пакет \`${src.version}\`. Не уверен, что установлен:`,
+    "",
+    "- один дешёвый вызов (1 кредит) из таблицы ниже; сработал — работай дальше;",
+    "- нет — **safe-режим**: только `web_search` + `read_url`, шаги навыка пропусти,",
+    "  причину скажи пользователю. Не долби сломанный вызов и не выдумывай параметры.",
   ]);
 
 const channelsReference = (skill) => {

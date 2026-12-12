@@ -2,7 +2,7 @@
   "schema": 1,
   "budget": {
     "descriptions_chars": 4300,
-    "skill_md_chars": 6000,
+    "skill_md_chars": 6400,
     "reference_chars": 4800,
     "extra_reference_chars": 8200
   },
