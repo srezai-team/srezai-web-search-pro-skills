@@ -1,0 +1,8 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "srezai-web-search",
+  "version": "1.0.0",
+  "description": "Web access skills for AI agents: search, page reading as clean Markdown, structured extraction and claim verification with citations. By срезAI (https://srezai.ru).",
+  "homepage": "https://srezai.ru/integrations",
+  "license": "MIT"
+}
