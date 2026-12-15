@@ -12,6 +12,8 @@ license: Apache-2.0
 
 {{HOW_TO_CALL}}
 
+{{TOPICS}}
+
 ## Когда брать
 
 - «найди вакансии», «поиск работы» — hh.ru, hh.kz, Habr Career, LinkedIn,

@@ -2,7 +2,7 @@
   "schema": 1,
   "budget": {
     "descriptions_chars": 4300,
-    "skill_md_chars": 6400,
+    "skill_md_chars": 7000,
     "reference_chars": 4800,
     "extra_reference_chars": 8200
   },
@@ -177,7 +177,28 @@
         "списка ссылок",
         "отчёта по формату"
       ],
-      "emoji": "✅"
+      "emoji": "✅",
+      "topics": [
+        {
+          "file": "references/orchestrator.md",
+          "title": "широкая тема",
+          "keywords": [
+            "оркестратор",
+            "треки",
+            "план",
+            "бюджет"
+          ]
+        },
+        {
+          "file": "references/research-workflow.md",
+          "title": "контракт исследования",
+          "keywords": [
+            "пять шагов",
+            "стоп-правило",
+            "цитаты"
+          ]
+        }
+      ]
     },
     {
       "name": "srezai-report",
@@ -205,7 +226,49 @@
         "одного факта",
         "текста страницы"
       ],
-      "emoji": "📊"
+      "emoji": "📊",
+      "topics": [
+        {
+          "file": "references/competitive-matrix.md",
+          "title": "конкуренты и тарифы",
+          "keywords": [
+            "сравни",
+            "конкуренты",
+            "тарифы",
+            "цены"
+          ]
+        },
+        {
+          "file": "references/company-research.md",
+          "title": "компания",
+          "keywords": [
+            "компания",
+            "юрлицо",
+            "поставщик",
+            "бренд"
+          ]
+        },
+        {
+          "file": "references/market-scan.md",
+          "title": "рынок",
+          "keywords": [
+            "рынок",
+            "ниша",
+            "обзор",
+            "тренды"
+          ]
+        },
+        {
+          "file": "references/suppliers-and-sourcing.md",
+          "title": "поставщики",
+          "keywords": [
+            "поставщики",
+            "закупки",
+            "Китай",
+            "Турция"
+          ]
+        }
+      ]
     },
     {
       "name": "srezai-transcript",
@@ -349,7 +412,53 @@
         "общих отчётов по рынку",
         "проверки одного факта"
       ],
-      "emoji": "🏭"
+      "emoji": "🏭",
+      "topics": [
+        {
+          "file": "references/channels.md",
+          "title": "каналы и площадки",
+          "keywords": [
+            "1688",
+            "alibaba",
+            "yiwu",
+            "гуанчжоу",
+            "рынки",
+            "фабрика"
+          ]
+        },
+        {
+          "file": "references/query-patterns.md",
+          "title": "как строить запрос",
+          "keywords": [
+            "перевод",
+            "EN",
+            "ZH",
+            "иероглифы",
+            "поиск по-китайски"
+          ]
+        },
+        {
+          "file": "references/supplier-card.md",
+          "title": "карточка поставщика",
+          "keywords": [
+            "MOQ",
+            "FOB",
+            "адрес",
+            "контакты",
+            "цена"
+          ]
+        },
+        {
+          "file": "references/checklist.md",
+          "title": "чек-лист отбора",
+          "keywords": [
+            "риски",
+            "юрлицо",
+            "трейдер",
+            "проверка"
+          ]
+        }
+      ]
     },
     {
       "name": "srezai-visibility",
@@ -381,7 +490,28 @@
         "SEO-аудита и позиций",
         "аналитики и рекламы"
       ],
-      "emoji": "📈"
+      "emoji": "📈",
+      "topics": [
+        {
+          "file": "references/prompts.md",
+          "title": "промпты",
+          "keywords": [
+            "промпты",
+            "10-20",
+            "Choosing",
+            "Learning"
+          ]
+        },
+        {
+          "file": "references/report-template.md",
+          "title": "шаблон отчёта",
+          "keywords": [
+            "отчёт",
+            "разрывы",
+            "действия"
+          ]
+        }
+      ]
     },
     {
       "name": "srezai-workflow",
@@ -525,7 +655,47 @@
         "зарплатной аналитики по рынку",
         "автооткликов и переписки с рекрутёрами"
       ],
-      "emoji": "💼"
+      "emoji": "💼",
+      "topics": [
+        {
+          "file": "references/sources.md",
+          "title": "где искать вакансии",
+          "keywords": [
+            "hh.ru",
+            "hh.kz",
+            "Habr Career",
+            "LinkedIn",
+            "Telegram"
+          ]
+        },
+        {
+          "file": "references/scoring.md",
+          "title": "скоринг и трекер",
+          "keywords": [
+            "подходит ли",
+            "сравнить вакансии",
+            "fit",
+            "отклики"
+          ]
+        },
+        {
+          "file": "references/letter.md",
+          "title": "сопроводительное",
+          "keywords": [
+            "письмо",
+            "отклик"
+          ]
+        },
+        {
+          "file": "references/resume.md",
+          "title": "аудит резюме",
+          "keywords": [
+            "резюме",
+            "почему не зовут",
+            "score"
+          ]
+        }
+      ]
     },
     {
       "name": "srezai-job-market",
@@ -557,7 +727,37 @@
         "одной вакансии",
         "поиска и отклика"
       ],
-      "emoji": "📊"
+      "emoji": "📊",
+      "topics": [
+        {
+          "file": "references/method.md",
+          "title": "как считать",
+          "keywords": [
+            "метод",
+            "выборка",
+            "p25",
+            "median",
+            "нормализация"
+          ]
+        },
+        {
+          "file": "references/report.md",
+          "title": "шаблон отчёта",
+          "keywords": [
+            "отчёт",
+            "таблица"
+          ]
+        },
+        {
+          "file": "references/sources.md",
+          "title": "где брать числа",
+          "keywords": [
+            "источники",
+            "hh",
+            "trudvsem"
+          ]
+        }
+      ]
     }
   ],
   "package": {

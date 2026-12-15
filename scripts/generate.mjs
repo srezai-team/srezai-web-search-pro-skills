@@ -241,6 +241,42 @@ const howToCall = (skill) =>
     "  причину скажи пользователю. Не долби сломанный вызов и не выдумывай параметры.",
   ]);
 
+// Карта справок: какой файл открыть по какому слову задачи. Единственный источник
+// правды - topics в src/skills.json; из него же собирается машинный index.json.
+// Смысл: скилл может расти (10+ тем), а читается только один файл по нужному
+// слову, а не весь текст целиком.
+const topicsList = (skill) => (Array.isArray(skill.topics) ? skill.topics : []);
+
+const topicsBlock = (skill) => {
+  const topics = topicsList(skill);
+  if (topics.length === 0) return "";
+  return table([
+    "## Карта справок",
+    "",
+    "Найди нужное слово задачи, открой один файл - остальные не читай.",
+    "",
+    "| Спросили про | Файл |",
+    "|---|---|",
+    ...topics.map((t) => `| ${t.title}: ${t.keywords.join(", ")} | [${t.file.split("/").pop()}](${t.file}) |`),
+    "",
+    "Машинный индекс: `index.json` (слово → файл).",
+  ]);
+};
+
+const topicsIndex = (skill) => {
+  const topics = topicsList(skill);
+  return JSON.stringify(
+    {
+      skill: skill.name,
+      version: src.version,
+      about: "Карта справок навыка: ключевые слова задачи -> файл.",
+      topics: topics.map((t) => ({ title: t.title, file: t.file, keywords: t.keywords })),
+    },
+    null,
+    2,
+  ) + "\n";
+};
+
 const channelsReference = (skill) => {
   const tools = skill.call_table === "all" || skill.tools.length === 0 ? src.tools : skill.tools.map((name) => toolByName.get(name));
   return table([
@@ -328,6 +364,7 @@ const expand = (template, skill) => {
     SKILL_ROUTER: skillRouter(),
     HANDOFF: handoffBlock(skill),
     HOW_TO_CALL: howToCall(skill),
+    TOPICS: topicsBlock(skill),
     TOOLS_SUMMARY: skill.tools.length > 0 ? toolsSummary(skill) : "",
     TOOL_DETAILS: skill.tools.map((name) => toolDetails(toolByName.get(name))).join("\n\n"),
     CLI_EXAMPLE: skill.tools.length > 0 ? toolByName.get(skill.tools[0]).cli : "",
@@ -429,6 +466,28 @@ for (const skill of cfg.skills) {
       }
       artifacts.push({ path: join(skillDir, "references", file), content });
     }
+  }
+
+  // topics: проверяем, что файлы существуют, и пишем машинный индекс рядом.
+  const topics = topicsList(skill);
+  if (topics.length > 0) {
+    for (const t of topics) {
+      if (!t || typeof t.file !== "string" || !t.file.startsWith("references/")) {
+        die(`${skill.name}: topics: file должен начинаться с references/ (${t && t.file})`);
+      }
+      if (!Array.isArray(t.keywords) || t.keywords.length === 0) {
+        die(`${skill.name}: topics ${t.file}: нужен непустой список keywords`);
+      }
+      const known =
+        t.file === "references/how-to-call.md" ||
+        skill.tools.some((n) => t.file === `references/${n}.md`) ||
+        existsSync(join(root, "src/skills", skill.name, t.file));
+      if (!known) die(`${skill.name}: topics ${t.file}: такого файла нет`);
+    }
+    artifacts.push({ path: join(skillDir, "index.json"), content: topicsIndex(skill) });
+  } else if (!checkOnly && existsSync(join(skillDir, "index.json"))) {
+    rmSync(join(skillDir, "index.json"));
+    console.log(`- удалён устаревший index.json: ${skill.name}`);
   }
 }
 

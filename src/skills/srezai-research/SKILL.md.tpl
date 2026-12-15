@@ -10,6 +10,8 @@ license: Apache-2.0
 
 {{HOW_TO_CALL}}
 
+{{TOPICS}}
+
 ## Быстрый старт
 
 ```bash

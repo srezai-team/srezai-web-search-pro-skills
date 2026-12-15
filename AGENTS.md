@@ -20,7 +20,8 @@ and any agent that reads `SKILL.md`). There is one copy of the content: `skills/
 ```
 src/tools.json              tool metadata: purpose, price, limits, params, notes, CLI example
 src/skills.json             skills: name, kind, title, description, tools, order, user_invocable,
-                            handoff {takes, gives, not, next[]}, negative[]
+                            handoff {takes, gives, not, next[]}, negative[],
+                            topics [{file, title, keywords[]}] — карта справок и index.json
 src/skills/<name>/SKILL.md.tpl      per-skill prose with {{PLACEHOLDERS}}
 src/skills/<name>/references/*.md   extra reference docs, copied verbatim
         ↓  node scripts/generate.mjs
@@ -49,8 +50,8 @@ Before you finish: `node scripts/generate.mjs && bash scripts/selftest.sh`.
 - `toolset` — the skill owns tools from `src/tools.json`. Every tool belongs to exactly one
   skill; the generator enforces it.
 - `guide` — a how-to skill with no tools of its own (`tools: []`). Its template may use only
-  `{{DESCRIPTION}}`, `{{VERSION}}`, `{{SKILL_ROUTER}}`, `{{HOW_TO_CALL}}`, `{{HANDOFF}}`.
-  Tool placeholders make generation fail.
+  `{{DESCRIPTION}}`, `{{VERSION}}`, `{{SKILL_ROUTER}}`, `{{HOW_TO_CALL}}`, `{{HANDOFF}}`,
+  `{{TOPICS}}`. Tool placeholders make generation fail.
 
 ## Budgets are gates, not suggestions
 
