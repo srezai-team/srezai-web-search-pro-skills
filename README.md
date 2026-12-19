@@ -1,9 +1,10 @@
 # srezai skills — web access for AI agents, without burning the context
 
-Ten skills for the [srezai](https://srezai.ru) web API: six tool skills (web search,
+Nineteen skills for the [srezai](https://srezai.ru) web API: six tool skills (web search,
 page reading, site maps and crawls, schema-based extraction, claim verification with
-quotes, answers, deep research, YouTube transcripts) and four guide skills (China
-sourcing, integration, migration, evaluation). The same package ships three ways: the
+quotes, answers, deep research, YouTube transcripts) and thirteen guide skills (Russian
+registries, reports, AI visibility, workflows, jobs, China sourcing, integration,
+migration, evaluation). The same package ships three ways: the
 hosted MCP server serves the skills themselves (Skills over MCP), `npx skills add`
 installs them into any agent that reads `SKILL.md`, and the plugin manifests wire them
 into Claude Code, Codex, Cursor and Gemini CLI. Runet-first coverage.
@@ -99,14 +100,22 @@ starter credits and returns the key once plus a no-login top-up link.
 | `srezai-site` | "what pages does this site have", "crawl this section" | `map`, `crawl` |
 | `srezai-research` | "check this claim", "give me an answer", "research this topic" | `verify_claim`, `answer_search`, `deep_research` |
 | `srezai-transcript` | "subtitles", "what is said in this video" | `yt_srt` |
-| `srezai-china-sourcing` | "find suppliers/factories in China", 1688, MOQ, FOB | — |
+| `srezai-report` | competitor matrix, company card, market scan | — |
 | `srezai-build` | "put srezai in our backend / SDK / agent", integration and release checks | — |
 | `srezai-migrate` | "move us off Tavily / Firecrawl / Exa / SerpAPI" | — |
 | `srezai-eval` | "measure and compare search quality" — user-invoked: run it explicitly | — |
+| `srezai-china-sourcing` | "find suppliers/factories in China", 1688, MOQ, FOB | — |
+| `srezai-visibility` | AI visibility (AEO/GEO), llms.txt, robots | — |
+| `srezai-workflow` | scenario navigator: which recipe for the task | — |
+| `srezai-workflow-seo-audit` | technical SEO audit with URL evidence | — |
+| `srezai-workflow-competitors` | competitor matrix with sources | — |
+| `srezai-workflow-lead-gen` | B2B leads and public contacts | — |
+| `srezai-job-search` | vacancies, fit scoring, resume audit, tracker | — |
+| `srezai-job-market` | salaries, demand by stack, employers, remote share | — |
+| `srezai-ru-registries` | Russian registries and protected sites: 403/429, SPA, browser, evidence | — |
 
-The three guide skills own no tools: they carry the operational procedure (integration
-contract, migration mapping, evaluation methodology) and point at the tool skills for
-the actual calls.
+The guide skills own no tools: they carry the operational procedure or methodology
+and point at the tool skills for the actual calls.
 
 ## Tools at a glance
 

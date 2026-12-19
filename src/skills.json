@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "budget": {
-    "descriptions_chars": 4300,
+    "descriptions_chars": 4600,
     "skill_md_chars": 7000,
     "reference_chars": 4800,
     "extra_reference_chars": 8200
@@ -755,6 +755,80 @@
             "источники",
             "hh",
             "trudvsem"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "srezai-ru-registries",
+      "kind": "guide",
+      "title": "srezai-ru-registries — российские госреестры и защищённые сайты",
+      "description": "Российские госреестры и защищённые сайты: ГИС ЖКХ, НСПД, ЕИС, kad.arbitr, e-disclosure, суды, ФССП. Когда сайт отдаёт 403/429/451, капчу, TLS-ошибку или пустую SPA — выбрать API, браузер с российского IP или официальное зеркало; отличить blocked от ошибки вопроса. Триггеры: «не читается сайт», «реестр», «ЕИС», «ГИС ЖКХ», «НСПД», «арбитраж», «раскрытие». English: Russian registries, protected sites.",
+      "tools": [],
+      "order": 16,
+      "handoff": {
+        "takes": "сайт, реестр, дата среза, идентификатор",
+        "gives": "маршрут, API/браузер, доказательство и статус",
+        "not": "готовый ответ без первичного источника",
+        "next": [
+          {
+            "skill": "srezai-read",
+            "when": "нужен текст страницы или PDF"
+          },
+          {
+            "skill": "srezai-research",
+            "when": "проверить факт или вывод"
+          },
+          {
+            "skill": "srezai-site",
+            "when": "обойти раздел сайта"
+          }
+        ]
+      },
+      "negative": [
+        "обхода капчи и платных барьеров",
+        "гарантии, что закрытый источник доступен"
+      ],
+      "emoji": "🏛",
+      "topics": [
+        {
+          "file": "references/site-playbook.md",
+          "title": "площадки и барьеры",
+          "keywords": [
+            "ГИС ЖКХ",
+            "НСПД",
+            "ЕИС",
+            "kad",
+            "e-disclosure",
+            "реестр",
+            "площадка",
+            "ФССП"
+          ]
+        },
+        {
+          "file": "references/probing.md",
+          "title": "пробы и браузер",
+          "keywords": [
+            "403",
+            "429",
+            "SPA",
+            "Playwright",
+            "CDP",
+            "curl",
+            "XHR"
+          ]
+        },
+        {
+          "file": "references/evidence-and-status.md",
+          "title": "статусы и доказательства",
+          "keywords": [
+            "blocked",
+            "question_issue",
+            "цитата",
+            "снимок",
+            "статус",
+            "gold",
+            "проверка"
           ]
         }
       ]

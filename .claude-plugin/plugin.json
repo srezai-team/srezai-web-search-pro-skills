@@ -1,6 +1,6 @@
 {
   "name": "srezai-skills",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "description": "Веб-доступ для агентов через srezai: поиск, чтение страниц, карты сайтов, извлечение по схеме, проверка фактов, готовые ответы и глубокие исследования.",
   "author": {
     "name": "srezai",
@@ -36,6 +36,7 @@
     "./skills/srezai-workflow-competitors",
     "./skills/srezai-workflow-lead-gen",
     "./skills/srezai-job-search",
-    "./skills/srezai-job-market"
+    "./skills/srezai-job-market",
+    "./skills/srezai-ru-registries"
   ]
 }
