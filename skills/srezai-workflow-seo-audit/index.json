@@ -1,0 +1,20 @@
+{
+  "skill": "srezai-workflow-seo-audit",
+  "version": "0.14.0",
+  "about": "Карта справок навыка: ключевые слова задачи -> файл.",
+  "topics": [
+    {
+      "title": "скорость и Core Web Vitals",
+      "file": "references/performance.md",
+      "keywords": [
+        "PageSpeed",
+        "LCP",
+        "INP",
+        "CLS",
+        "TTFB",
+        "TBT",
+        "медленный сайт"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.14.0] — 2026-12-26
+
+### Added
+
+- `srezai-workflow-seo-audit`: шаг «Скорость» — для 1–3 ключевых URL
+  вызывается публичный PageSpeed Insights API v5 (`strategy=mobile` и
+  `strategy=desktop`) через доступный HTTP-канал; хостовый MCP и OAuth не
+  нужны. В отчёт добавлена секция «Скорость и Core Web Vitals»: scores,
+  lab-метрики LCP/CLS/TBT/FCP/TTFB, полевые данные CrUX (включая INP),
+  opportunities и failed-аудиты. При 429/403/таймауте — «не проверено» с
+  причиной, остальной аудит продолжается.
+- Справочник `references/performance.md` и topic в `src/skills.json`:
+  пороги, field vs lab, лимиты API и что не обещать.
+
+### Changed
+
+- Описание `srezai-workflow-seo-audit` дополнено скоростью и Core Web Vitals;
+  сумма описаний 4594 из 4600 символов (бюджет не менялся).
+- Версия пакета 0.13.1 → 0.14.0.
+
 ## [0.13.1] — 2026-12-20
 
 ### Security

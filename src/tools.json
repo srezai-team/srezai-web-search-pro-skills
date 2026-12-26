@@ -1,6 +1,6 @@
 {
-  "version": "0.13.1",
-  "updated": "2026-12-20",
+  "version": "0.14.0",
+  "updated": "2026-12-26",
   "credit_rub": 0.1,
   "call_examples": [
     "web_search",
