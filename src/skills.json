@@ -114,7 +114,23 @@
         "поиска без адреса",
         "структуры сайта"
       ],
-      "emoji": "📄"
+      "emoji": "📄",
+      "topics": [
+        {
+          "file": "references/store-readiness.md",
+          "title": "магазин и маркетплейс",
+          "keywords": [
+            "магазин",
+            "маркетплейс",
+            "store readiness",
+            "BotFleaMarket",
+            "JSON-LD",
+            "llms.txt",
+            "UCP",
+            "блокировка ботов"
+          ]
+        }
+      ]
     },
     {
       "name": "srezai-site",
