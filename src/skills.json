@@ -548,7 +548,7 @@
       "name": "srezai-workflow-seo-audit",
       "kind": "guide",
       "title": "srezai-workflow-seo-audit — технический SEO-аудит с доказательствами",
-      "description": "SEO-аудит сайта: карта, мета-теги, дубли, robots, sitemap — отчёт с URL-доказательствами. Триггеры: «проверь SEO», «аудит сайта», «не индексируется». English: technical SEO audit, site health check.",
+      "description": "SEO-аудит: карта, мета-теги, дубли, robots, sitemap, скорость и Core Web Vitals — отчёт с URL-доказательствами. Триггеры: «проверь SEO», «аудит сайта», «не индексируется», «почему сайт медленный». English: technical SEO audit, CWV.",
       "tools": [],
       "order": 13,
       "handoff": {
@@ -569,6 +569,21 @@
       "negative": [
         "гарантий позиций в выдаче",
         "проверки доступности от имени Googlebot"
+      ],
+      "topics": [
+        {
+          "file": "references/performance.md",
+          "title": "скорость и Core Web Vitals",
+          "keywords": [
+            "PageSpeed",
+            "LCP",
+            "INP",
+            "CLS",
+            "TTFB",
+            "TBT",
+            "медленный сайт"
+          ]
+        }
       ]
     },
     {
