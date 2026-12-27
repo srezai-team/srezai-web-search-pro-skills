@@ -1,6 +1,6 @@
 {
   "name": "srezai-skills",
-  "version": "0.13.2",
+  "version": "0.14.0",
   "repository": "https://github.com/srezai-team/srezai-web-search-pro-skills",
   "license": "Apache-2.0",
   "served_over_mcp": "https://srezai.ru/api/mcp",
@@ -29,7 +29,7 @@
       "tools": [
         "get_usage"
       ],
-      "sha256": "0a030149bd84659070ddc748ac6b5230cfb1da419841a08fc37632bb13e6158d"
+      "sha256": "b81b15377105a14bce3c1101979a1352bbe41f349c32962ca567d1c11b1dda3e"
     },
     {
       "name": "srezai-search",
@@ -40,7 +40,7 @@
         "web_search",
         "image_search"
       ],
-      "sha256": "80468343ff99e72fe57c423fd07a58408fd19bfed2543c1d71c977c9b4a88acf"
+      "sha256": "9ba6ad0894a122ad30f05ca7d082be536fd0b456c751d60bcac81f6e12b85793"
     },
     {
       "name": "srezai-read",
@@ -53,7 +53,7 @@
         "extract",
         "fetch_page"
       ],
-      "sha256": "ca5ae20c0e2a23368baac9c38c67612ee2ee04e35e9d025e014ac93114acf12d"
+      "sha256": "aa1f3ef1577aa330934b288ad6b547c1ff5af04156a6988a076c5813f96ba715"
     },
     {
       "name": "srezai-site",
@@ -64,7 +64,7 @@
         "map",
         "crawl"
       ],
-      "sha256": "5641dab740049cc127c73a4d0289f9c4e71da2887c457f818f9218deeaf80ed1"
+      "sha256": "7e2959e6d952ebe5f5420adab7fc7e6cd8cf9180daf9a11aa83dfd259586f0de"
     },
     {
       "name": "srezai-research",
@@ -76,7 +76,7 @@
         "answer_search",
         "deep_research"
       ],
-      "sha256": "2d9e0ab71232e26e9f02e501a6f2e39a647f63ed28db67a256910f0a3ea4d80c"
+      "sha256": "0edd1748e47a91de5879e495f0634004ef7a356c2b6640d684157caa2918ad40"
     },
     {
       "name": "srezai-report",
@@ -84,7 +84,7 @@
       "kind": "guide",
       "user_invocable": false,
       "tools": [],
-      "sha256": "7a4e9afb16937dd8a1b574ce35e7fa6ba5a9d008df1c4c1bb85d3f232fceb7e1"
+      "sha256": "877c126def45678501c67ccad064331b39e5c6a18c542e7833ff131e707cc1a5"
     },
     {
       "name": "srezai-transcript",
@@ -94,7 +94,7 @@
       "tools": [
         "yt_srt"
       ],
-      "sha256": "43872d4cca2670ab66e9e7b9298515b3e2c1caa2466a8048a7f5b0426618d369"
+      "sha256": "48244a005a27e558d492a25d411273e438d3203ab952deb2853da1093718c2be"
     },
     {
       "name": "srezai-build",
@@ -102,7 +102,7 @@
       "kind": "guide",
       "user_invocable": false,
       "tools": [],
-      "sha256": "47a9ae6d96d34f108ce6e1b0e3940f2552e4cb4689403ea411afc32a48b3a097"
+      "sha256": "3dd7a95f950f8633d1307ddc129c17eaae5a74575a6cfa8b822d8ccd0202d8b7"
     },
     {
       "name": "srezai-migrate",
@@ -110,7 +110,7 @@
       "kind": "guide",
       "user_invocable": false,
       "tools": [],
-      "sha256": "e551959983d5a3b5e8ce28710e3c6339a209315e53b71d24df378895c2d4a6aa"
+      "sha256": "085b6c26ebab3911f12cab561aa8d4b73eda773fe0665083f15f46431b115bed"
     },
     {
       "name": "srezai-eval",
@@ -118,7 +118,7 @@
       "kind": "guide",
       "user_invocable": true,
       "tools": [],
-      "sha256": "c9cebab21630d038929a41e4b337de140bd2dbbc9be1f42fe29f135be20a3e7a"
+      "sha256": "ce68ae543de20f6f2b51117f16c22242cadfa2d27b4e6f438cccc32d009c7240"
     },
     {
       "name": "srezai-china-sourcing",
@@ -126,7 +126,7 @@
       "kind": "guide",
       "user_invocable": false,
       "tools": [],
-      "sha256": "48c09052e07be80a384d268e66319836431d161debc1f0b3836466d016705e16"
+      "sha256": "7836b19bee607d74452ad6f436d4591e63dc57cb790e73b7c07278aa31a17c5a"
     },
     {
       "name": "srezai-visibility",
@@ -134,7 +134,7 @@
       "kind": "guide",
       "user_invocable": false,
       "tools": [],
-      "sha256": "11f96050568f19f1d15bbee4640f2c1860fa7ceca3eb048988a42d8a6e5154b3"
+      "sha256": "543419da128697ab547b7491f33e6e1079d03a04bc91b3c1b22e4cc8e41fc853"
     },
     {
       "name": "srezai-workflow",
@@ -142,7 +142,7 @@
       "kind": "guide",
       "user_invocable": false,
       "tools": [],
-      "sha256": "8145f3f3a17d94ee1b3ca0257a8693b93655e9080c7c86b2bc0052ddb7fbc092"
+      "sha256": "5bb1d746f51c79d78244fd8acfaf2415c2ea6d2b4a7375c451cf470550064a1d"
     },
     {
       "name": "srezai-job-search",
@@ -150,7 +150,7 @@
       "kind": "guide",
       "user_invocable": false,
       "tools": [],
-      "sha256": "3060e2b954a34e5c8ad0ad5f9b047cf3c52cfc51f28975e11ecdd7ce03057ac1"
+      "sha256": "137b8c232d8a80ee51c1039e18c048add804d6a6238a72c46806ca9dfd7a8016"
     },
     {
       "name": "srezai-workflow-seo-audit",
@@ -158,7 +158,7 @@
       "kind": "guide",
       "user_invocable": false,
       "tools": [],
-      "sha256": "daa897b4de2dcb1decc40c68cdbded90c8f655b12691deed339bdb066cb044d1"
+      "sha256": "c52786d9c4fecaeb66654669c50ce4fc86bc3d6ef884a229c8f6a363cc292fa2"
     },
     {
       "name": "srezai-job-market",
@@ -166,7 +166,7 @@
       "kind": "guide",
       "user_invocable": false,
       "tools": [],
-      "sha256": "bfa45bb5276f96a61f5d63d152624414381b380d255b99b7e60eb5ec8f7b175f"
+      "sha256": "e3ee64146099e6342184f7dd02cb81273c85a968b7490d1fe7969c64d1be9895"
     },
     {
       "name": "srezai-workflow-competitors",
@@ -174,7 +174,7 @@
       "kind": "guide",
       "user_invocable": false,
       "tools": [],
-      "sha256": "b9c134dd19ae47fab043cf63fd8f76c388157553fcc46ac07b853a76cd98d408"
+      "sha256": "d011075df6fc35e5b496bd6fba361c985a33e3937b6bc2f41d6728e64ad07a5b"
     },
     {
       "name": "srezai-workflow-lead-gen",
@@ -182,7 +182,7 @@
       "kind": "guide",
       "user_invocable": false,
       "tools": [],
-      "sha256": "9756057dba816e863a9b81b08b40305cad0f99fb3165374d5e092dd44c9f5625"
+      "sha256": "176e05e19ccb937e8b5f2cebc4ac8d0a6f12c836b2868e1bcbec9811caf0ae63"
     },
     {
       "name": "srezai-ru-registries",
@@ -190,7 +190,7 @@
       "kind": "guide",
       "user_invocable": false,
       "tools": [],
-      "sha256": "4fc52f790726cbd951545d8b0ea2d8421028deef3384cf13d5010880b241b929"
+      "sha256": "44dedb43033c3db92b30eaf44efade81118e6800d01887a344680a2fc9059c47"
     }
   ]
 }
