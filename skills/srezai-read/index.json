@@ -1,0 +1,21 @@
+{
+  "skill": "srezai-read",
+  "version": "0.13.2",
+  "about": "Карта справок навыка: ключевые слова задачи -> файл.",
+  "topics": [
+    {
+      "title": "магазин и маркетплейс",
+      "file": "references/store-readiness.md",
+      "keywords": [
+        "магазин",
+        "маркетплейс",
+        "store readiness",
+        "BotFleaMarket",
+        "JSON-LD",
+        "llms.txt",
+        "UCP",
+        "блокировка ботов"
+      ]
+    }
+  ]
+}

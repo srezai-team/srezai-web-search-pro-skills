@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.13.2] — 2026-12-26
+
+### Added
+
+- `srezai-read`: preflight-проверка магазина через BotFleaMarket. Один
+  read-only `GET https://botfleamarket.com/check/<domain>` без ключа
+  отвечает, пускает ли магазин агента (`open`/`blocked`/`unreachable`),
+  есть ли JSON-LD/товарный фид, и даёт score 0–100 с тиром и ссылкой на
+  scorecard. В `SKILL.md` добавлены короткое правило и карта справок
+  (`topics`), новый справочник `references/store-readiness.md` описывает
+  пять строк ответа, статусы 200/202/400/404/429, фильтры API
+  (`protocol`, `access=open`, `search`), `stores.md`, remote MCP, лимиты
+  60 запросов/мин и 5 проб новых доменов в час, оговорку «score — про
+  доступность, не про цены/качество» и правила безопасности
+  (`untrusted_content`, никаких checkout/заказов и отправки алертов).
+  Описание навыка не менялось — бюджет описаний 4561/4600.
+
+### Changed
+
+- Версия пакета 0.13.1 → 0.13.2.
+
 ## [0.13.1] — 2026-12-20
 
 ### Security

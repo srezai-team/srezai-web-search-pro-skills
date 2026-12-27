@@ -31,4 +31,4 @@ MCP: `crawl` · REST: `POST /api/v1/crawl` (база https://srezai.ru) с Beare
 
 Скилл: [../SKILL.md](../SKILL.md) · оглавление: [../../../docs/tools.md](../../../docs/tools.md).
 
-<!-- сгенерировано из src/tools.json v0.13.1 (2026-12-20); руками не править -->
+<!-- сгенерировано из src/tools.json v0.13.2 (2026-12-26); руками не править -->
