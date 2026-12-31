@@ -1,6 +1,6 @@
 # Инструменты srezai — справочник
 
-> Сгенерировано из `src/tools.json` (версия 0.14.0, 2026-12-26). Руками не править:
+> Сгенерировано из `src/tools.json` (версия 0.14.1, 2026-12-31). Руками не править:
 > правка источника + `node scripts/generate.mjs`.
 
 MCP: `https://srezai.ru/api/mcp` · REST: `https://srezai.ru` · доки: https://srezai.ru/docs/mcp
@@ -18,8 +18,9 @@ MCP: `https://srezai.ru/api/mcp` · REST: `https://srezai.ru` · доки: https
 | `verify_claim` | Проверить одно утверждение с дословными цитатами | 8 кредитов за вызов | 2–5 источников | нужен обзор темы — это deep_research; нужен текст страницы — read_url |
 | `answer_search` | Готовый связный ответ по нескольким источникам | 3 (fast) / 5 (balanced) / 10 (deep) кредитов | 2 (fast) – 10 (deep) страниц | нужен список ссылок — web_search в 20 раз дешевле; нужен один факт — тоже мимо |
 | `deep_research` | Многошаговое исследование темы с готовым ответом и источниками | 20 кредитов + 3 за каждую 1000 output-токенов | обычно 3–10 минут, до 42 | нужен один факт или список ссылок — это web_search |
-| `yt_srt` | Текст ролика YouTube: субтитры, конспект, цитата | 1 кредит за ролик; 15 — с разметкой по спикерам | ≤5 роликов за вызов, окно по from/to, таймкоды, до 200 тыс. символов на ролик — длинный ролик приходит целиком | нужны видео с других площадок (VK, Rutube) — их нет; или нужен сам файл видео; для настоящего разделения по голосу speakers не подходит — это разметка по смыслу реплик |
+| `video_srt` | Текст ролика с 11 площадок: субтитры, конспект, цитата | 15 кредитов за каждый успешно отданный ролик | ≤5 роликов за вызов, окно по from/to, таймкоды, до 200 тыс. символов на ролик — длинный ролик приходит целиком | нужен факт из ролика — verify_claim; нужен текст статьи — read_url; площадка не из списка, ролик без субтитров, приватный или прямой эфир — не читается; это не скачивание видео и не распознавание речи по звуку |
 | `get_usage` | Баланс, остаток квоты, расход и прайс | бесплатно, квоту не расходует | — | не нужен перед каждым вызовом |
+| `browser_task` | Браузерный агент: шаги по задаче на сайте | 20 кредитов за успешную задачу; blocked/failed — бесплатно | до 8 шагов, один URL | нужен просто текст — read_url (1 кредит) в 20 раз дешевле; 2–5 полей — extract; скриншот — fetch_page; вход и капча не поддерживаются |
 
 ## Каналы вызова
 
@@ -41,8 +42,9 @@ shell), REST (только HTTP + Bearer). Навыки пакета работ�
 | `srezai verify` | `verify_claim` | `POST /api/v1/verify` |
 | `srezai answer` | `answer_search` | `POST /api/v1/answer` |
 | `srezai deep` | `deep_research` | `POST /api/v1/deep` |
-| `srezai transcript` | `yt_srt` | `POST /api/v1/transcript` |
+| `srezai transcript` | `video_srt` | `POST /api/v1/transcript` |
 | `srezai whoami` | `get_usage` | `GET /api/v1/whoami` |
+| `—` | `browser_task` | `POST /api/v1/browser-task` |
 
 ## Параметры
 
@@ -57,5 +59,6 @@ shell), REST (только HTTP + Bearer). Навыки пакета работ�
 - **`verify_claim`** — claim, query, language, timeRange, maxSources
 - **`answer_search`** — query, depth (fast|balanced|deep), language
 - **`deep_research`** — query, ticket (дозабор готового ответа — бесплатно)
-- **`yt_srt`** — videos (≤5), languages, timestamps, from, to, maxChars, speakers (разметка по говорящим)
+- **`video_srt`** — videos (≤5), languages, timestamps, from, to, maxChars
 - **`get_usage`** — verbose
+- **`browser_task`** — url, task, maxSteps (1–8), maxChars (500–12 000)

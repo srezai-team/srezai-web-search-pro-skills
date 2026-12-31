@@ -40,7 +40,8 @@ for (const tool of src.tools) {
   }
   if (!Array.isArray(tool.notes) || tool.notes.length === 0) problems.push(`${tool.name}: нужен непустой notes[]`);
   // REST-путь — часть контракта канала: «CLI → MCP → REST» в скиллах строится из него.
-  if (!/^(GET|POST) \/api\/v1\/[a-z]+$/.test(tool.rest)) {
+  // Допускаем и дефис в имени эндпоинта: /api/v1/browser-task (из нескольких слов).
+  if (!/^(GET|POST) \/api\/v1\/[a-z]+(-[a-z]+)*$/.test(tool.rest)) {
     problems.push(`${tool.name}: rest="${tool.rest}" — ожидается "POST /api/v1/<endpoint>" или "GET /api/v1/<endpoint>"`);
   }
 }
@@ -552,7 +553,7 @@ const llms = table([
   "Веб-доступ для ИИ-агентов: поиск по вебу и новостям, чтение страниц и файлов",
   "(PDF, Word, Excel, PowerPoint), карта сайта и обход раздела, извлечение полей по",
   "JSON-схеме, проверка утверждений с дословными цитатами, готовые ответы, глубокое",
-  "исследование и субтитры YouTube. Сильное покрытие рунета. Приватность: запросы",
+  "исследование и субтитры видео. Сильное покрытие рунета. Приватность: запросы",
   "идут только на srezai.ru, ключ не печатается; в телеметрию уходит лишь имя",
   "клиента и скилла (см. X-Client), без текста запросов.",
   "",
@@ -594,13 +595,13 @@ const marketplaceJson = JSON.stringify(
   {
     name: "srezai-skills",
     description:
-      "Официальные скиллы srezai: веб-поиск, чтение страниц, карты сайтов, проверка фактов, ответы и субтитры YouTube — через CLI srezai, MCP или REST.",
+      "Официальные скиллы srezai: веб-поиск, чтение страниц, карты сайтов, проверка фактов, ответы и субтитры видео — через CLI srezai, MCP или REST.",
     owner: { name: "srezai", url: "https://srezai.ru" },
     plugins: [
       {
         name: "srezai-skills",
         source: "./",
-        description: `${cfg.skills.length} скиллов srezai: веб-поиск, чтение страниц, карты сайтов, проверка фактов, ответы, субтитры YouTube, интеграция, миграция и оценка качества. Работают через CLI srezai, MCP или REST.`,
+        description: `${cfg.skills.length} скиллов srezai: веб-поиск, чтение страниц, карты сайтов, проверка фактов, ответы, субтитры видео, интеграция, миграция и оценка качества. Работают через CLI srezai, MCP или REST.`,
       },
     ],
   },
@@ -612,7 +613,7 @@ const marketplaceJson = JSON.stringify(
 // Схемы повторяют то, что реально используют официальные паки конкурентов.
 const repositoryUrl = "https://github.com/srezai-team/srezai-web-search-pro-skills";
 const harnessDescription =
-  "Веб-доступ для агентов через srezai: поиск, чтение страниц, карты и обход сайтов, извлечение по схеме, проверка фактов с цитатами, ответы, глубокие исследования, субтитры YouTube, интеграция в код, миграция и оценка качества.";
+  "Веб-доступ для агентов через srezai: поиск, чтение страниц, карты и обход сайтов, извлечение по схеме, проверка фактов с цитатами, ответы, глубокие исследования, субтитры видео, интеграция в код, миграция и оценка качества.";
 
 const codexPluginJson = JSON.stringify(
   {
@@ -657,7 +658,7 @@ const geminiExtensionJson = JSON.stringify(
     name: "srezai-skills",
     version: src.version,
     description:
-      "Web search, page reading, site maps and crawls, schema extraction, claim verification with quotes, answers, deep research and YouTube transcripts for Gemini CLI via the srezai hosted MCP server and skills.",
+      "Web search, page reading, site maps and crawls, schema extraction, claim verification with quotes, answers, deep research and video transcripts for Gemini CLI via the srezai hosted MCP server and skills.",
     mcpServers: {
       srezai: {
         httpUrl: src.server.mcp_url,

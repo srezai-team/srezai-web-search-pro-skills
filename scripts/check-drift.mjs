@@ -96,13 +96,24 @@ if (!Array.isArray(remote)) {
   process.exit(2);
 }
 
-const remoteNames = remote.map((tool) => tool.name).sort();
+// Устаревшие имена-заглушки (yt_srt): сервер отдаёт их, чтобы объяснить
+// переезд, но рабочими инструментами они не считаются. Список живёт в
+// src/tools.json, чтобы счётчики и сверка сходились с витриной.
+const deprecatedAliases = new Set(Array.isArray(src.deprecated_aliases) ? src.deprecated_aliases : []);
+const allRemoteNames = remote.map((tool) => tool.name).sort();
+const aliasNames = allRemoteNames.filter((name) => deprecatedAliases.has(name));
+const remoteNames = allRemoteNames.filter((name) => !deprecatedAliases.has(name));
 const localNames = src.tools.map((tool) => tool.name).sort();
 const missingLocally = remoteNames.filter((name) => !localNames.includes(name));
 const staleLocally = localNames.filter((name) => !remoteNames.includes(name));
+const aliasNotOnServer = [...deprecatedAliases].filter((name) => !allRemoteNames.includes(name));
 
-console.log(`сервер: ${remoteNames.length} инструментов · src/tools.json: ${localNames.length}`);
-if (missingLocally.length === 0 && staleLocally.length === 0) {
+const aliasNote = aliasNames.length > 0 ? `, плюс алиас(ы): ${aliasNames.join(", ")}` : "";
+console.log(`сервер: ${remoteNames.length} инструментов${aliasNote} · src/tools.json: ${localNames.length}`);
+if (aliasNotOnServer.length > 0) {
+  console.error(`алиас описан как устаревший, но сервер его уже не отдаёт — убери из deprecated_aliases: ${aliasNotOnServer.join(", ")}`);
+}
+if (missingLocally.length === 0 && staleLocally.length === 0 && aliasNotOnServer.length === 0) {
   console.log("дрейфа нет — описания совпадают с живым сервером");
   process.exit(0);
 }

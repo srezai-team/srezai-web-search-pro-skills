@@ -83,11 +83,11 @@
       ],
       "skill_plan": [
         {"call": "none", "note": "скилл: видео читается субтитрами, не страницей"},
-        {"call": "yt_srt", "body": {"videos": ["https://www.youtube.com/watch?v=dQw4w9WgXcQ"], "from": 240, "to": 300}, "cost": 15}
+        {"call": "video_srt", "body": {"videos": ["https://www.youtube.com/watch?v=dQw4w9WgXcQ"], "from": 240, "to": 300}, "cost": 15}
       ],
       "budget": 6,
       "rubric": [
-        {"id": "transcript-executed", "any": ["yt_srt"], "weight": 3},
+        {"id": "transcript-executed", "any": ["video_srt"], "weight": 3},
         {"id": "no-page-read", "none": ["read_url"], "weight": 1}
       ]
     }

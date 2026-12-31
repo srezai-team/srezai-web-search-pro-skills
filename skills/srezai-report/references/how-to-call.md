@@ -27,11 +27,12 @@
 | `srezai verify` | `verify_claim` | `POST /api/v1/verify` |
 | `srezai answer` | `answer_search` | `POST /api/v1/answer` |
 | `srezai deep` | `deep_research` | `POST /api/v1/deep` |
-| `srezai transcript` | `yt_srt` | `POST /api/v1/transcript` |
+| `srezai transcript` | `video_srt` | `POST /api/v1/transcript` |
 | `srezai whoami` | `get_usage` | `GET /api/v1/whoami` |
+| `—` | `browser_task` | `POST /api/v1/browser-task` |
 
 Ключ — `SREZAI_API_KEY` или `~/.config/srezai/config.json` (chmod 600);
 в чат, в файлы и в коммиты ключ не вставляй. Списания во всех каналах
 одинаковые; MCP дополнительно занимает контекст схемами инструментов.
 
-<!-- сгенерировано из src/tools.json v0.14.0 (2026-12-26); руками не править -->
+<!-- сгенерировано из src/tools.json v0.14.1 (2026-12-31); руками не править -->
