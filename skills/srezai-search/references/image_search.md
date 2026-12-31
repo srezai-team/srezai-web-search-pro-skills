@@ -30,4 +30,4 @@ MCP: `image_search` · REST: `POST /api/v1/media` (база https://srezai.ru) �
 
 Скилл: [../SKILL.md](../SKILL.md) · оглавление: [../../../docs/tools.md](../../../docs/tools.md).
 
-<!-- сгенерировано из src/tools.json v0.14.2 (2026-12-31); руками не править -->
+<!-- сгенерировано из src/tools.json v0.15.0 (2026-12-31); руками не править -->
