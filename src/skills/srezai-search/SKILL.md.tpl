@@ -10,6 +10,8 @@ license: Apache-2.0
 
 {{HOW_TO_CALL}}
 
+{{TOPICS}}
+
 ## Быстрый старт
 
 ```bash
@@ -31,6 +33,14 @@ license: Apache-2.0
 остаётся в тексте. `operators` (`applied`, `problems[]`): непустой `problems` —
 оператор не применён, исправь и не повторяй запрос; пустая выдача при
 `applied > 0` — «такого нет». Цена та же — 1 кредит.
+
+## Люди и компании
+
+Запрос «компании в нише/городе» или «человек на должности» — сначала
+[references/people-companies.md](references/people-companies.md): таблица
+запросов (`site:`, `intitle:`, `includeDomains`, `publishedAfter`) и проверка
+профиля через `read_url`/`extract`. Остальное — обычный маршрут `search` →
+`read`. Только публичные деловые сведения; сниппет не равен профилю.
 
 ## Инструменты
 
