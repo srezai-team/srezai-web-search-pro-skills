@@ -1,6 +1,6 @@
 {
   "skill": "srezai-research",
-  "version": "0.14.2",
+  "version": "0.15.0",
   "about": "Карта справок навыка: ключевые слова задачи -> файл.",
   "topics": [
     {
@@ -20,6 +20,16 @@
         "пять шагов",
         "стоп-правило",
         "цитаты"
+      ]
+    },
+    {
+      "title": "рынки предсказаний",
+      "file": "references/prediction-markets.md",
+      "keywords": [
+        "вероятность",
+        "прогноз",
+        "polymarket",
+        "kalshi"
       ]
     }
   ]

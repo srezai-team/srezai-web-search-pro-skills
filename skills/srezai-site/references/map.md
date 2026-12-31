@@ -32,4 +32,4 @@ MCP: `map` · REST: `POST /api/v1/map` (база https://srezai.ru) с Bearer-к
 
 Скилл: [../SKILL.md](../SKILL.md) · оглавление: [../../../docs/tools.md](../../../docs/tools.md).
 
-<!-- сгенерировано из src/tools.json v0.14.2 (2026-12-31); руками не править -->
+<!-- сгенерировано из src/tools.json v0.15.0 (2026-12-31); руками не править -->

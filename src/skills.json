@@ -227,6 +227,16 @@
             "стоп-правило",
             "цитаты"
           ]
+        },
+        {
+          "file": "references/prediction-markets.md",
+          "title": "рынки предсказаний",
+          "keywords": [
+            "вероятность",
+            "прогноз",
+            "polymarket",
+            "kalshi"
+          ]
         }
       ]
     },
