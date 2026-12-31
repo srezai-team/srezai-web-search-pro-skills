@@ -59,4 +59,4 @@ npx skills add srezai-team/srezai-web-search-pro-skills
 - get_usage: Check balance, remaining quota, spend and the price list. Price: free; does not use the quota.
 - browser_task: Browser agent: a short task on a site. Price: 20 credits per successful task; blocked or failed tasks are not charged.
 
-Generated from src/tools.json v0.14.1.
+Generated from src/tools.json v0.14.2.
