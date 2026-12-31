@@ -87,17 +87,18 @@
       "name": "srezai-read",
       "kind": "toolset",
       "title": "srezai-read — прочитать страницу, вытащить поля, увидеть вёрстку",
-      "description": "Чтение страниц для ИИ-агентов (read page, scrape): Markdown, PDF и Office, окна по offset, пачки ссылок, 2–5 полей по схеме, скриншот вёрстки. Триггеры: «прочитай», «что на странице», «вытащи поля». English: read page, scrape page, PDF, extract fields, screenshot.",
+      "description": "Чтение страниц (read page, scrape): Markdown, PDF и Office, окна по offset, пачки ссылок, поля по схеме, скриншот вёрстки, браузерный сценарий. Триггеры: «прочитай», «что на странице», «вытащи поля». English: read page, scrape, PDF, extract fields, screenshot, browser task.",
       "tools": [
         "read_url",
         "read_urls",
         "extract",
-        "fetch_page"
+        "fetch_page",
+        "browser_task"
       ],
       "order": 2,
       "handoff": {
         "takes": "известный адрес или ссылки",
-        "gives": "текст, поля, скриншот",
+        "gives": "текст, поля, скриншот, результат сценария",
         "not": "поиск и проверку",
         "next": [
           {
@@ -289,16 +290,16 @@
     {
       "name": "srezai-transcript",
       "kind": "toolset",
-      "title": "srezai-transcript — субтитры и текст видео YouTube",
-      "description": "Субтитры и текст YouTube (youtube transcript): таймкоды, окна from/to, конспект и цитаты из ролика. Триггеры: «субтитры», «о чём видео», «цитата из видео». English: youtube transcript, video quote, timestamp.",
+      "title": "srezai-transcript — субтитры и текст видео с 11 площадок",
+      "description": "Текст видео с 11 площадок: субтитры, таймкоды, окна from/to, конспект и цитаты. Триггеры: «субтитры», «о чём видео», «цитата из видео». English: video transcript, video quote, timestamp.",
       "tools": [
-        "yt_srt"
+        "video_srt"
       ],
       "order": 6,
       "handoff": {
-        "takes": "ссылку на ролик YouTube",
+        "takes": "ссылку на ролик",
         "gives": "субтитры и таймкоды",
-        "not": "диаризацию и видео не с YouTube",
+        "not": "диаризацию по голосу и ролики без готовых субтитров",
         "next": [
           {
             "skill": "srezai-research",
@@ -311,8 +312,8 @@
         ]
       },
       "negative": [
-        "VK, Rutube и файлов",
-        "прямого эфира и роликов без субтитров",
+        "роликов без субтитров и приватных",
+        "диаризации по голосу",
         "проверки факта из ролика"
       ],
       "emoji": "🎬"

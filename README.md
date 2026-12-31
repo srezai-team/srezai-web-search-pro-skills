@@ -2,7 +2,7 @@
 
 Nineteen skills for the [srezai](https://srezai.ru) web API: six tool skills (web search,
 page reading, site maps and crawls, schema-based extraction, claim verification with
-quotes, answers, deep research, YouTube transcripts) and thirteen guide skills (Russian
+quotes, answers, deep research, video transcripts) and thirteen guide skills (Russian
 registries, reports, AI visibility, workflows, jobs, China sourcing, integration,
 migration, evaluation). The same package ships three ways: the
 hosted MCP server serves the skills themselves (Skills over MCP), `npx skills add`
@@ -96,10 +96,10 @@ starter credits and returns the key once plus a no-login top-up link.
 |---|---|---|
 | `srezai-web` | entry point: which channel (CLI/MCP/REST), keys, trial, billing, economy, errors | `get_usage` |
 | `srezai-search` | "find links/facts/news/images" | `web_search`, `image_search` |
-| `srezai-read` | "read this page", "pull these fields", "show me the layout" | `read_url`, `read_urls`, `extract`, `fetch_page` |
+| `srezai-read` | "read this page", "pull these fields", "show me the layout", "click through a site" | `read_url`, `read_urls`, `extract`, `fetch_page`, `browser_task` |
 | `srezai-site` | "what pages does this site have", "crawl this section" | `map`, `crawl` |
 | `srezai-research` | "check this claim", "give me an answer", "research this topic" | `verify_claim`, `answer_search`, `deep_research` |
-| `srezai-transcript` | "subtitles", "what is said in this video" | `yt_srt` |
+| `srezai-transcript` | "subtitles", "what is said in this video" | `video_srt` |
 | `srezai-report` | competitor matrix, company card, market scan | — |
 | `srezai-build` | "put srezai in our backend / SDK / agent", integration and release checks | — |
 | `srezai-migrate` | "move us off Tavily / Firecrawl / Exa / SerpAPI" | — |
@@ -133,8 +133,9 @@ and point at the tool skills for the actual calls.
 | Check one claim and get a verdict with verbatim quotes | `verify_claim` | 8 credits per call |
 | Get one synthesized answer across several sources | `answer_search` | 3 (fast) / 5 (balanced) / 10 (deep) credits |
 | Run multi-step research and get a finished answer with sources | `deep_research` | 20 credits + 3 per 1000 output tokens |
-| YouTube video text: transcripts, summaries, quotes | `yt_srt` | 1 credit per video; 15 with speaker labeling |
+| Video text from 11 platforms: transcripts, summaries, quotes | `video_srt` | 15 credits per successfully returned video |
 | Check balance, remaining quota, spend and the price list | `get_usage` | free; does not use the quota |
+| Browser agent: a short task on a site | `browser_task` | 20 credits per successful task; blocked or failed tasks are not charged |
 <!-- /GENERATED:tools-readme -->
 
 ## Cost model
@@ -148,7 +149,7 @@ expensive steps instead of discovering a 402 mid-pipeline.
 ## Context cost by channel
 
 MCP is convenient but not free: a server's tool schemas and instructions sit in context on
-every request. Measured 2026-12-01 against the srezai server (13 tools):
+every request. Measured 2026-12-01 against the srezai server (then 13 tools, now 14):
 
 | Channel | Constant context | ≈tokens |
 |---|---|---|

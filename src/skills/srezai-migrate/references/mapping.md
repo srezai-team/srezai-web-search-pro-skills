@@ -18,8 +18,8 @@
 | готовый ответ | research | — | answer | — | `answer_search` |
 | доказательная проверка | — | — | — | — | `verify_claim` |
 | глубокое исследование | research | — | agent | — | `deep_research` |
-| видео YouTube | — | — | — | videos (ссылки) | `yt_srt` |
-| браузерные действия | — | interact | — | — | нет |
+| видео (11 площадок) | — | — | — | videos (ссылки) | `video_srt` |
+| браузерные действия | — | interact | — | — | `browser_task` (чтение, до 8 шагов) |
 | мониторы | — | monitor | monitors | — | нет |
 | snapshots | — | — | snapshot | — | нет |
 
@@ -75,7 +75,7 @@ Firecrawl-пайплайн «поиск → scrape топ-N» заменяетс
 | поиск Google/Bing | `web_search` | `q` → `query`; `num` → `num` (≤30); `gl`/`hl` → `language`; `tbs` → `timeRange`/`publishedAfter` |
 | images | `image_search` | `query`, `num` (1–48), `safe`, `timeRange` |
 | news | `web_search` | `category: news` + `timeRange` |
-| места, карты, shopping, scholar, видео-вертикали | нет | отдельного доступа нет; YouTube — только `yt_srt` (текст ролика, не поиск видео) |
+| места, карты, shopping, scholar, видео-вертикали | нет | отдельного доступа нет; видео — только `video_srt` (текст ролика, не поиск видео) |
 | SERP-features (knowledge graph, PAA, sitelinks, позиции) | частично | `answers[]`, `suggestions[]`, `infoboxes[]` могут прийти, но это не контракт SERP: ранги и фичи не гарантируются |
 | пагинация (`page`) | нет | один вызов ≤30 результатов; нужен глубже — переформулируй запрос |
 

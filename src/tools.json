@@ -1,6 +1,6 @@
 {
-  "version": "0.14.0",
-  "updated": "2026-12-26",
+  "version": "0.14.1",
+  "updated": "2026-12-31",
   "credit_rub": 0.1,
   "call_examples": [
     "web_search",
@@ -224,22 +224,24 @@
       ]
     },
     {
-      "name": "yt_srt",
-      "purpose": "Текст ролика YouTube: субтитры, конспект, цитата",
-      "purpose_en": "YouTube video text: transcripts, summaries, quotes",
-      "price": "1 кредит за ролик; 15 — с разметкой по спикерам",
-      "price_en": "1 credit per video; 15 with speaker labeling",
+      "name": "video_srt",
+      "purpose": "Текст ролика с 11 площадок: субтитры, конспект, цитата",
+      "purpose_en": "Video text from 11 platforms: transcripts, summaries, quotes",
+      "price": "15 кредитов за каждый успешно отданный ролик",
+      "price_en": "15 credits per successfully returned video",
       "billable": true,
       "limit": "≤5 роликов за вызов, окно по from/to, таймкоды, до 200 тыс. символов на ролик — длинный ролик приходит целиком",
-      "key_params": "videos (≤5), languages, timestamps, from, to, maxChars, speakers (разметка по говорящим)",
-      "when_not": "нужны видео с других площадок (VK, Rutube) — их нет; или нужен сам файл видео; для настоящего разделения по голосу speakers не подходит — это разметка по смыслу реплик",
+      "key_params": "videos (≤5), languages, timestamps, from, to, maxChars",
+      "when_not": "нужен факт из ролика — verify_claim; нужен текст статьи — read_url; площадка не из списка, ролик без субтитров, приватный или прямой эфир — не читается; это не скачивание видео и не распознавание речи по звуку",
       "skill": "srezai-transcript",
       "cli": "srezai transcript https://youtu.be/ID --languages ru --timestamps",
       "rest": "POST /api/v1/transcript",
       "output": "results[]: текст/сегменты, credits, meta; слишком длинное — окно `--from`/`--to`",
       "notes": [
-        "`--speakers` — разметка по смыслу реплик, не диаризация по голосу",
-        "только YouTube; VK/Rutube нет"
+        "площадки: YouTube, VK, Rutube, OK.ru, Dailymotion, Vimeo, TED, Bilibili, TikTok, Rumble, Дзен",
+        "окно `from`/`to` — в секундах от начала; `maxChars` до 200 000 на ролик",
+        "ролик без субтитров, приватный или прямой эфир не тарифицируется",
+        "старое имя `yt_srt` — заглушка: отвечает, что инструмент переименован, кредитов не тратит"
       ]
     },
     {
@@ -260,6 +262,29 @@
         "бесплатный вызов, квоту не тратит",
         "в CLI 0.1 отдельной команды баланса нет"
       ]
+    },
+    {
+      "name": "browser_task",
+      "purpose": "Браузерный агент: шаги по задаче на сайте",
+      "purpose_en": "Browser agent: a short task on a site",
+      "price": "20 кредитов за успешную задачу; blocked/failed — бесплатно",
+      "price_en": "20 credits per successful task; blocked or failed tasks are not charged",
+      "billable": true,
+      "limit": "до 8 шагов, один URL",
+      "key_params": "url, task, maxSteps (1–8), maxChars (500–12 000)",
+      "when_not": "нужен просто текст — read_url (1 кредит) в 20 раз дешевле; 2–5 полей — extract; скриншот — fetch_page; вход и капча не поддерживаются",
+      "skill": "srezai-read",
+      "cli": "—",
+      "rest": "POST /api/v1/browser-task",
+      "output": "status, answer, text, steps[], url; blocked/failed не тарифицируются",
+      "notes": [
+        "когда read_url/extract не справляются: раскрыть меню, ввести запрос в поиске",
+        "только чтение и навигация; капча/логин → blocked, не тарифицируется",
+        "CLI 0.1.2: команды нет — MCP browser_task или REST POST /api/v1/browser-task"
+      ]
     }
+  ],
+  "deprecated_aliases": [
+    "yt_srt"
   ]
 }

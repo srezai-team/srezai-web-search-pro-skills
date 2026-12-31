@@ -23,7 +23,8 @@
 | `POST /api/v1/verify` | `verify_claim` | `claim` |
 | `POST /api/v1/answer` | `answer_search` | `query` |
 | `POST /api/v1/deep` | `deep_research` | `query` |
-| `POST /api/v1/transcript` | `yt_srt` | `videos` |
+| `POST /api/v1/transcript` | `video_srt` | `videos` |
+| `POST /api/v1/browser-task` | `browser_task` | `url` + `task` |
 
 `get_usage` — инструмент MCP (бесплатный): баланс, остаток квоты, расход,
 прайс. Состояние ключа и аккаунта отдаёт `GET /api/v1/whoami`. У `whoami` метод

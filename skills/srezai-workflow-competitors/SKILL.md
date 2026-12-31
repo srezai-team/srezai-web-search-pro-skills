@@ -27,7 +27,7 @@ metadata:
 
 ## Проверка установки (safe-режим)
 
-Рассчитан на пакет `0.14.0`. Не уверен, что установлен:
+Рассчитан на пакет `0.14.1`. Не уверен, что установлен:
 
 - один дешёвый вызов (1 кредит) из таблицы ниже; сработал — работай дальше;
 - нет — **safe-режим**: только `web_search` + `read_url`, шаги навыка пропусти,
@@ -90,7 +90,7 @@ metadata:
 | [`srezai-site`](../srezai-site/SKILL.md) | карта сайта, документы и обход раздела |
 | [`srezai-research`](../srezai-research/SKILL.md) | проверить факт, собрать ответ, исследовать тему |
 | [`srezai-report`](../srezai-report/SKILL.md) | прикладные отчёты: матрица, компания, рынок, поставщики |
-| [`srezai-transcript`](../srezai-transcript/SKILL.md) | субтитры и текст видео YouTube |
+| [`srezai-transcript`](../srezai-transcript/SKILL.md) | субтитры и текст видео с 11 площадок |
 | [`srezai-build`](../srezai-build/SKILL.md) | встроить srezai в код продукта |
 | [`srezai-migrate`](../srezai-migrate/SKILL.md) | переезд с другого провайдера на srezai |
 | [`srezai-eval`](../srezai-eval/SKILL.md) | воспроизводимая оценка качества поиска |
@@ -114,4 +114,4 @@ metadata:
 
 ## Версия
 
-Скиллы 0.14.0.
+Скиллы 0.14.1.

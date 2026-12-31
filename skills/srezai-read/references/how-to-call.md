@@ -20,9 +20,10 @@
 | `srezai read` | `read_urls` | `POST /api/v1/read` |
 | `srezai extract` | `extract` | `POST /api/v1/extract` |
 | `srezai fetch` | `fetch_page` | `POST /api/v1/fetch` |
+| `—` | `browser_task` | `POST /api/v1/browser-task` |
 
 Ключ — `SREZAI_API_KEY` или `~/.config/srezai/config.json` (chmod 600);
 в чат, в файлы и в коммиты ключ не вставляй. Списания во всех каналах
 одинаковые; MCP дополнительно занимает контекст схемами инструментов.
 
-<!-- сгенерировано из src/tools.json v0.14.0 (2026-12-26); руками не править -->
+<!-- сгенерировано из src/tools.json v0.14.1 (2026-12-31); руками не править -->
