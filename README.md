@@ -135,7 +135,7 @@ and point at the tool skills for the actual calls.
 | Run multi-step research and get a finished answer with sources | `deep_research` | 20 credits + 3 per 1000 output tokens |
 | Video text from 11 platforms: transcripts, summaries, quotes | `video_srt` | 15 credits per successfully returned video |
 | Check balance, remaining quota, spend and the price list | `get_usage` | free; does not use the quota |
-| Browser agent: a short task on a site | `browser_task` | 20 credits per successful task; blocked or failed tasks are not charged |
+| Browser agent: clicks, forms and human handoff | `browser_task` | 20 credits per successful task; blocked or failed tasks are not charged |
 <!-- /GENERATED:tools-readme -->
 
 ## Cost model

@@ -1,6 +1,6 @@
-# browser_task — Браузерный агент: шаги по задаче на сайте
+# browser_task — Браузерный агент: шаги, формы и передача человеку
 
-Цена: 20 кредитов за успешную задачу; blocked/failed — бесплатно · до 8 шагов, один URL. Платный.
+Цена: 20 кредитов за успешную задачу; blocked/failed — бесплатно · до 16 шагов, один URL. Платный.
 
 ## CLI
 
@@ -10,21 +10,21 @@
 
 ## Параметры
 
-url, task, maxSteps (1–8), maxChars (500–12 000)
+url, task, maxSteps 1–16, maxChars, allowSubmit, includeScreenshot
 
 ## Когда не он
 
-нужен просто текст — read_url (1 кредит) в 20 раз дешевле; 2–5 полей — extract; скриншот — fetch_page; вход и капча не поддерживаются
+нужен текст — read_url (1 кредит); 2–5 полей — extract; скриншот — fetch_page; вход/капча/оплата — нет
 
 ## Заметки
 
-- когда read_url/extract не справляются: раскрыть меню, ввести запрос в поиске
-- только чтение и навигация; капча/логин → blocked, не тарифицируется
-- CLI 0.1.2: команды нет — MCP browser_task или REST POST /api/v1/browser-task
+- поиск/фильтры — авто; заявка/регистрация — только allowSubmit, иначе handoff
+- логин/капча/антибот → blocked с handoff; оплата — нет
+- 16 шагов; iframe/вкладки/select/back; 3 шага без изменений → no_progress
 
 ## Вывод
 
-status, answer, text, steps[], url; blocked/failed не тарифицируются
+status, answer, quote, text, steps, evidence, handoff, screenshot_base64; blocked/failed бесплатно
 
 ## Другие каналы
 
@@ -32,4 +32,4 @@ MCP: `browser_task` · REST: `POST /api/v1/browser-task` (база https://sreza
 
 Скилл: [../SKILL.md](../SKILL.md) · оглавление: [../../../docs/tools.md](../../../docs/tools.md).
 
-<!-- сгенерировано из src/tools.json v0.15.0 (2026-12-31); руками не править -->
+<!-- сгенерировано из src/tools.json v0.16.0 (2027-01-01); руками не править -->
