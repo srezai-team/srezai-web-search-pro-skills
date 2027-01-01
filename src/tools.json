@@ -1,5 +1,5 @@
 {
-  "version": "0.16.0",
+  "version": "0.17.0",
   "updated": "2027-01-01",
   "credit_rub": 0.1,
   "call_examples": [
@@ -265,22 +265,23 @@
     },
     {
       "name": "browser_task",
-      "purpose": "Браузерный агент: шаги, формы и передача человеку",
-      "purpose_en": "Browser agent: clicks, forms and human handoff",
+      "purpose": "Браузерный агент: шаги, формы, файлы и handoff",
+      "purpose_en": "Browser agent: clicks, forms, files and handoff",
       "price": "20 кредитов за успешную задачу; blocked/failed — бесплатно",
       "price_en": "20 credits per successful task; blocked or failed tasks are not charged",
       "billable": true,
-      "limit": "до 16 шагов, один URL",
+      "limit": "до 16 шагов, один URL; файлы до 3×5 МБ",
       "key_params": "url, task, maxSteps 1–16, maxChars, allowSubmit, includeScreenshot",
-      "when_not": "нужен текст — read_url (1 кредит); 2–5 полей — extract; скриншот — fetch_page; вход/капча/оплата — нет",
+      "when_not": "нужен текст — read_url; 2–5 полей — extract; скриншот — fetch_page; вход/капча/оплата — нет",
       "skill": "srezai-read",
       "cli": "—",
       "rest": "POST /api/v1/browser-task",
-      "output": "status, answer, quote, text, steps, evidence, handoff, screenshot_base64; blocked/failed бесплатно",
+      "output": "status, answer, quote, text, steps, evidence, handoff, screenshot_base64, downloads, download_errors; blocked/failed бесплатно",
       "notes": [
-        "поиск/фильтры — авто; заявка/регистрация — только allowSubmit, иначе handoff",
+        "поиск/фильтры — авто; заявки — только allowSubmit, иначе handoff",
         "логин/капча/антибот → blocked с handoff; оплата — нет",
-        "16 шагов; iframe/вкладки/select/back; 3 шага без изменений → no_progress"
+        "16 шагов; iframe/вкладки/select/back; 3 без изменений → no_progress",
+        "файл — результат: quote необязательна, только при success"
       ]
     }
   ],

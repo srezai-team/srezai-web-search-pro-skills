@@ -57,6 +57,6 @@ npx skills add srezai-team/srezai-web-search-pro-skills
 - deep_research: Run multi-step research and get a finished answer with sources. Price: 20 credits + 3 per 1000 output tokens.
 - video_srt: Video text from 11 platforms: transcripts, summaries, quotes. Price: 15 credits per successfully returned video.
 - get_usage: Check balance, remaining quota, spend and the price list. Price: free; does not use the quota.
-- browser_task: Browser agent: clicks, forms and human handoff. Price: 20 credits per successful task; blocked or failed tasks are not charged.
+- browser_task: Browser agent: clicks, forms, files and handoff. Price: 20 credits per successful task; blocked or failed tasks are not charged.
 
-Generated from src/tools.json v0.16.0.
+Generated from src/tools.json v0.17.0.

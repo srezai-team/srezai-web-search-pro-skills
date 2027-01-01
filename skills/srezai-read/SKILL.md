@@ -28,7 +28,7 @@ metadata:
 
 ## Проверка установки (safe-режим)
 
-Рассчитан на пакет `0.16.0`. Не уверен, что установлен:
+Рассчитан на пакет `0.17.0`. Не уверен, что установлен:
 
 - один дешёвый вызов (1 кредит) из таблицы ниже; сработал — работай дальше;
 - нет — **safe-режим**: только `web_search` + `read_url`, шаги навыка пропусти,
@@ -56,7 +56,6 @@ srezai read https://example.com/article --max-chars 4000
   `meta.nextOffset`. 50 тыс. символов в контекст не вваливай.
 - `truncated`/`skipped[]` — «прочитано целиком» говорить нельзя: дочитай или
   назови, что осталось за пределами.
-- Нужно нескольким шагам — сохрани сырое в файл; повтор адреса — с `--fresh`.
 
 ## Пакет контекста
 
@@ -71,7 +70,7 @@ srezai read https://example.com/article --max-chars 4000
 | `read_urls` | Текст нескольких известных страниц сразу | 1 кредит за каждую ссылку |
 | `extract` | 2–5 конкретных значений со страницы по JSON-схеме | 2 кредита за ссылку |
 | `fetch_page` | Увидеть вёрстку, типографику, сломанную страницу (скриншот) | 3 кредита; 1, если браузер не отрендерил страницу |
-| `browser_task` | Браузерный агент: шаги, формы и передача человеку | 20 кредитов за успешную задачу; blocked/failed — бесплатно |
+| `browser_task` | Браузерный агент: шаги, формы, файлы и handoff | 20 кредитов за успешную задачу; blocked/failed — бесплатно |
 
 ### `read_url` — Текст известной страницы
 
@@ -132,21 +131,22 @@ srezai fetch https://example.com --max-chars 2000
 
 Вывод: screenshotUrl, markdown, degraded. Подробнее — [references/fetch_page.md](references/fetch_page.md).
 
-### `browser_task` — Браузерный агент: шаги, формы и передача человеку
+### `browser_task` — Браузерный агент: шаги, формы, файлы и handoff
 
 ```bash
 —
 ```
 
-20 кредитов за успешную задачу; blocked/failed — бесплатно · до 16 шагов, один URL. Параметры: url, task, maxSteps 1–16, maxChars, allowSubmit, includeScreenshot.
+20 кредитов за успешную задачу; blocked/failed — бесплатно · до 16 шагов, один URL; файлы до 3×5 МБ. Параметры: url, task, maxSteps 1–16, maxChars, allowSubmit, includeScreenshot.
 
-Когда НЕ он: нужен текст — read_url (1 кредит); 2–5 полей — extract; скриншот — fetch_page; вход/капча/оплата — нет.
+Когда НЕ он: нужен текст — read_url; 2–5 полей — extract; скриншот — fetch_page; вход/капча/оплата — нет.
 
-- поиск/фильтры — авто; заявка/регистрация — только allowSubmit, иначе handoff
+- поиск/фильтры — авто; заявки — только allowSubmit, иначе handoff
 - логин/капча/антибот → blocked с handoff; оплата — нет
-- 16 шагов; iframe/вкладки/select/back; 3 шага без изменений → no_progress
+- 16 шагов; iframe/вкладки/select/back; 3 без изменений → no_progress
+- файл — результат: quote необязательна, только при success
 
-Вывод: status, answer, quote, text, steps, evidence, handoff, screenshot_base64; blocked/failed бесплатно. Подробнее — [references/browser_task.md](references/browser_task.md).
+Вывод: status, answer, quote, text, steps, evidence, handoff, screenshot_base64, downloads, download_errors; blocked/failed бесплатно. Подробнее — [references/browser_task.md](references/browser_task.md).
 
 ## Магазин или маркетплейс
 
@@ -173,4 +173,4 @@ srezai fetch https://example.com --max-chars 2000
 
 ## Версия
 
-Скиллы 0.16.0.
+Скиллы 0.17.0.

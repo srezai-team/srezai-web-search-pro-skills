@@ -19,7 +19,7 @@
 | доказательная проверка | — | — | — | — | `verify_claim` |
 | глубокое исследование | research | — | agent | — | `deep_research` |
 | видео (11 площадок) | — | — | — | videos (ссылки) | `video_srt` |
-| браузерные действия | — | interact | — | — | `browser_task` (чтение, до 8 шагов) |
+| браузерные действия | — | interact | — | — | `browser_task` (чтение, до 16 шагов; можно скачать файл) |
 | мониторы | — | monitor | monitors | — | нет |
 | snapshots | — | — | snapshot | — | нет |
 
